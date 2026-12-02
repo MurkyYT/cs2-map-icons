@@ -41,7 +41,7 @@ const DEFAULT_LANG = LANG_CODES.includes('en') ? 'en' : LANG_CODES[0];
 
 // ── Changelog (from git log) ────────────────────────────────────────────────
 const REPO_URL  = 'https://github.com/MurkyYT/cs2-map-icons';
-const LOG_LIMIT = parseInt(get('--log-limit', '50'), 10);
+const LOG_LIMIT = parseInt(get('--log-limit', '0'), 10); // 0 = no limit
 const esc = s => String(s).replace(/[&<>"']/g, c =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -49,9 +49,13 @@ function git(cmd) {
     try {
         return execSync(`git ${cmd}`, {
             cwd: __dirname, encoding: 'utf8',
-            maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'],
+            maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'],
         });
-    } catch { return null; }
+    } catch (e) {
+        const msg = String(e.stderr || e.message).trim().split('\n')[0];
+        console.warn(`Changelog: "git ${cmd.split(' ')[0]}" failed: ${msg}`);
+        return null;
+    }
 }
 
 function mapsAt(ref) {
@@ -88,30 +92,17 @@ function loadChangelog() {
         console.warn('Changelog: not a git repo, skipping');
         return [];
     }
-    if ((git('rev-parse --is-shallow-repository') || '').trim() === 'true') {
+    const shallow = (git('rev-parse --is-shallow-repository') || '').trim() === 'true';
+    if (shallow) {
         console.warn('Changelog: shallow clone, history will be incomplete (use fetch-depth: 0)');
     }
 
+    const limitArg = LOG_LIMIT > 0 ? `-n ${LOG_LIMIT}` : '';
+    const log = git(`log ${limitArg} --format=%H%x09%cI%x09%s --grep="^chore: manifest"`);
+    const lines = (log || '').split('\n').filter(Boolean);
+
     const entries = [];
-
-    // Pending entry: working-tree changes that the workflow is about to commit
-    const status = git('status --porcelain --untracked-files=all -- images data/radar_info');
-    if (status && status.trim()) {
-        const changes = status.split('\n').filter(Boolean).map(l => {
-            const code = l.slice(0, 2).trim();
-            return { status: code === '??' ? 'A' : code[0], file: l.slice(3).trim() };
-        });
-        const manifestFile = path.join(__dirname, 'static', 'manifest.txt');
-        const manifest = fs.existsSync(manifestFile) ? fs.readFileSync(manifestFile, 'utf8').trim() : '';
-        entries.push({
-            manifest, hash: null, date: new Date(),
-            ...diffMaps(mapsAt('HEAD'), maps),
-            groups: classify(changes),
-        });
-    }
-
-    const log = git(`log -n ${LOG_LIMIT} --format=%H%x09%cI%x09%s --grep="^chore: manifest"`);
-    for (const line of (log || '').split('\n').filter(Boolean)) {
+    for (const line of lines) {
         const [hash, date, ...rest] = line.split('\t');
         const subject = rest.join('\t');
         const manifest = subject.replace(/^chore: manifest\s*/, '').trim();
@@ -128,6 +119,8 @@ function loadChangelog() {
             groups: classify(changes),
         });
     }
+
+    console.log(`Changelog: shallow=${shallow}, ${lines.length} commits matched, ${entries.length} entries built`);
     return entries;
 }
 

@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '0 */12 * * *'  # Runs every 12 hours
   workflow_dispatch:
+    inputs:
+      force_site:
+        description: 'Regenerate the site even if the manifest did not change'
+        type: boolean
+        default: false
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -191,13 +196,23 @@ jobs:
             --title "CS2 manifest $MANIFEST" \
             --notes-file "${{ steps.notes.outputs.path }}"
 
-      # Generated last so the changelog can read the manifest commit via git log
+      # Generated last so the changelog can read the manifest commit via git log.
+      # Also runs on manual dispatch with force_site = true, to test the changelog in CI.
       - name: Generate HTML
-        if: steps.manifest_check.outputs.changed == 'true' && steps.autocommit.outputs.changes_detected == 'true'
-        run: node gen_html.js
+        if: |
+          (steps.manifest_check.outputs.changed == 'true' && steps.autocommit.outputs.changes_detected == 'true')
+          || inputs.force_site == true
+        run: |
+          echo "shallow: $(git rev-parse --is-shallow-repository)"
+          echo "commits in HEAD: $(git rev-list --count HEAD)"
+          echo "manifest commits: $(git log --oneline --grep='^chore: manifest' | wc -l)"
+          node gen_html.js
+          echo "entries rendered: $(grep -c 'class="cl-entry"' docs/changelog.html)"
 
       - name: Commit site
-        if: steps.manifest_check.outputs.changed == 'true' && steps.autocommit.outputs.changes_detected == 'true'
+        if: |
+          (steps.manifest_check.outputs.changed == 'true' && steps.autocommit.outputs.changes_detected == 'true')
+          || inputs.force_site == true
         uses: stefanzweifel/git-auto-commit-action@v4
         with:
           commit_message: "chore: update site"
