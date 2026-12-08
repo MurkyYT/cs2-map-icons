@@ -198,6 +198,16 @@ jobs:
 
       # Generated last so the changelog can read the manifest commit via git log.
       # Also runs on manual dispatch with force_site = true, to test the changelog in CI.
+      - name: Restore full git history
+        if: |
+          (steps.manifest_check.outputs.changed == 'true' && steps.autocommit.outputs.changes_detected == 'true')
+          || inputs.force_site == true
+        run: |
+          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+            git fetch --unshallow --tags origin
+          fi
+          echo "shallow: $(git rev-parse --is-shallow-repository)"
+          echo "commits in HEAD: $(git rev-list --count HEAD)"
       - name: Generate HTML
         if: |
           (steps.manifest_check.outputs.changed == 'true' && steps.autocommit.outputs.changes_detected == 'true')
