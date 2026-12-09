@@ -127,6 +127,7 @@ Found a bug or want to improve the scraper? Pull requests are welcome!
    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MurkyYT/cs2-map-icons&type=date&legend=top-left&sealed_token=2_EKuu1KwWirotxERvii12Y87hJv1fU87NJ0oteq7DqBkoIFcnJWvltCpQ1DW9Fz4Nezhy2lVab9NM11bi0riPk5M_c3vZ4P-wMoC0acS0t8un34bSEqZQ" />
  </picture>
 </a>
+
 ---
  
 <div align="center">
