@@ -1,0 +1,57 @@
+{
+  "key": "de_dust2",
+  "name": "Dust II",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_dust2.html",
+  "first_seen": "2025-12-28",
+  "archived": false,
+  "hash": "a9315262",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_dust2.png",
+  "radars": [
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_dust2_radar_psd.png"
+    }
+  ],
+  "radar_info": {
+    "path": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/radar_info/de_dust2.txt",
+    "pos_x": -2476,
+    "pos_y": 3239,
+    "scale": 4.4,
+    "rotate": 1,
+    "zoom": 1.1
+  },
+  "markers": [
+    {
+      "name": "ctspawn",
+      "label": "CT spawn",
+      "x": 0.62,
+      "y": 0.21
+    },
+    {
+      "name": "tspawn",
+      "label": "T spawn",
+      "x": 0.39,
+      "y": 0.91
+    },
+    {
+      "name": "bomba",
+      "label": "bomba",
+      "x": 0.8,
+      "y": 0.16
+    },
+    {
+      "name": "bombb",
+      "label": "bombb",
+      "x": 0.21,
+      "y": 0.12
+    }
+  ],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_1_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_2_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_3_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_png.png"
+  ]
+}

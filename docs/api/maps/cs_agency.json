@@ -1,0 +1,16 @@
+{
+  "key": "cs_agency",
+  "name": "Agency",
+  "mode": "Hostage",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/cs_agency.html",
+  "first_seen": null,
+  "archived": true,
+  "hash": "681ce1de-1312c",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/cs_agency.png",
+  "radars": [],
+  "radar_info": null,
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_agency_png.png"
+  ]
+}

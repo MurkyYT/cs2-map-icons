@@ -1,0 +1,16 @@
+{
+  "key": "lobby_mapveto",
+  "name": "Premier",
+  "mode": "Menu",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/lobby_mapveto.html",
+  "first_seen": "2026-01-28",
+  "archived": false,
+  "hash": "11658f7e",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/lobby_mapveto.png",
+  "radars": [],
+  "radar_info": null,
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/lobby_mapveto_png.png"
+  ]
+}

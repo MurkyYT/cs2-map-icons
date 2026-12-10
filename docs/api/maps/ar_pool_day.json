@@ -1,0 +1,16 @@
+{
+  "key": "ar_pool_day",
+  "name": "Pool Day",
+  "mode": "Arms Race",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/ar_pool_day.html",
+  "first_seen": "2025-12-28",
+  "archived": false,
+  "hash": "0b12ce72",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/ar_pool_day.png",
+  "radars": [],
+  "radar_info": null,
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_pool_day_png.png"
+  ]
+}

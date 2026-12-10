@@ -1,0 +1,22 @@
+{
+  "key": "de_sugarcane",
+  "name": "Sugarcane",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_sugarcane.html",
+  "first_seen": null,
+  "archived": true,
+  "hash": "621cb3b7-11147",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_sugarcane.png",
+  "radars": [
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_sugarcane_radar_psd.png"
+    }
+  ],
+  "radar_info": null,
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_sugarcane_png.png"
+  ]
+}

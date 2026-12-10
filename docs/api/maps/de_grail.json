@@ -1,0 +1,22 @@
+{
+  "key": "de_grail",
+  "name": "Grail",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_grail.html",
+  "first_seen": null,
+  "archived": true,
+  "hash": "681ce204-13504",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_grail.png",
+  "radars": [
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_grail_radar.png"
+    }
+  ],
+  "radar_info": null,
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_grail_png.png"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "key": "cs_italy",
+  "name": "Italy",
+  "mode": "Hostage",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/cs_italy.html",
+  "first_seen": "2025-12-28",
+  "archived": false,
+  "hash": "bafb6d40",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/cs_italy.png",
+  "radars": [
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/cs_italy_radar_psd.png"
+    }
+  ],
+  "radar_info": {
+    "path": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/radar_info/cs_italy.txt",
+    "pos_x": -2647,
+    "pos_y": 2592,
+    "scale": 4.6,
+    "rotate": 1,
+    "zoom": 1.5
+  },
+  "markers": [
+    {
+      "name": "ctspawn",
+      "label": "CT spawn",
+      "x": 0.41,
+      "y": 0.91
+    },
+    {
+      "name": "tspawn",
+      "label": "T spawn",
+      "x": 0.6,
+      "y": 0.1
+    },
+    {
+      "name": "hostage1",
+      "label": "Hostage 1",
+      "x": 0.43,
+      "y": 0.29
+    },
+    {
+      "name": "hostage2",
+      "label": "Hostage 2",
+      "x": 0.48,
+      "y": 0.24
+    },
+    {
+      "name": "hostage3",
+      "label": "Hostage 3",
+      "x": 0.64,
+      "y": 0.03
+    },
+    {
+      "name": "hostage4",
+      "label": "Hostage 4",
+      "x": 0.72,
+      "y": 0.05
+    }
+  ],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_0_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_1_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_2_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_3_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_png.png"
+  ]
+}

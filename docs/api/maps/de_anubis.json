@@ -1,0 +1,45 @@
+{
+  "key": "de_anubis",
+  "name": "Anubis",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_anubis.html",
+  "first_seen": "2025-12-28",
+  "archived": false,
+  "hash": "afc69351",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_anubis.png",
+  "radars": [
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_anubis_radar_psd.png"
+    }
+  ],
+  "radar_info": {
+    "path": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/radar_info/de_anubis.txt",
+    "pos_x": -2796,
+    "pos_y": 3328,
+    "scale": 5.22
+  },
+  "markers": [
+    {
+      "name": "ctspawn",
+      "label": "CT spawn",
+      "x": 0.61,
+      "y": 0.22
+    },
+    {
+      "name": "tspawn",
+      "label": "T spawn",
+      "x": 0.58,
+      "y": 0.93
+    }
+  ],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_1_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_2_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_3_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_4_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_5_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_png.png"
+  ]
+}

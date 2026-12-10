@@ -1,0 +1,22 @@
+{
+  "key": "de_palais",
+  "name": "Palais",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_palais.html",
+  "first_seen": null,
+  "archived": true,
+  "hash": "673583d3-25def",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_palais.png",
+  "radars": [
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_palais_radar.png"
+    }
+  ],
+  "radar_info": null,
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_palais_png.png"
+  ]
+}

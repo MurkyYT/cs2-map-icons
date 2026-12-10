@@ -1,0 +1,71 @@
+{
+  "key": "de_vertigo",
+  "name": "Vertigo",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_vertigo.html",
+  "first_seen": "2025-12-28",
+  "archived": false,
+  "hash": "4eec1850",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_vertigo.png",
+  "radars": [
+    {
+      "label": "Lower",
+      "level": "lower",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_vertigo_lower_radar_psd.png"
+    },
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_vertigo_radar_psd.png"
+    }
+  ],
+  "radar_info": {
+    "path": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/radar_info/de_vertigo.txt",
+    "pos_x": -3168,
+    "pos_y": 1762,
+    "scale": 4,
+    "verticalsections": {
+      "default": {
+        "AltitudeMax": 20000,
+        "AltitudeMin": 11700
+      },
+      "lower": {
+        "AltitudeMax": 11700,
+        "AltitudeMin": -10000
+      }
+    }
+  },
+  "markers": [
+    {
+      "name": "ctspawn",
+      "label": "CT spawn",
+      "x": 0.54,
+      "y": 0.25
+    },
+    {
+      "name": "tspawn",
+      "label": "T spawn",
+      "x": 0.2,
+      "y": 0.75
+    },
+    {
+      "name": "bomba",
+      "label": "bomba",
+      "x": 0.705,
+      "y": 0.585
+    },
+    {
+      "name": "bombb",
+      "label": "bombb",
+      "x": 0.222,
+      "y": 0.223
+    }
+  ],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_1_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_2_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_3_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_4_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_png.png"
+  ]
+}

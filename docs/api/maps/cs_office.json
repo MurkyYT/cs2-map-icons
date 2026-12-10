@@ -1,0 +1,74 @@
+{
+  "key": "cs_office",
+  "name": "Office",
+  "mode": "Hostage",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/cs_office.html",
+  "first_seen": "2025-12-28",
+  "archived": false,
+  "hash": "a1d91a42",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/cs_office.png",
+  "radars": [
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/cs_office_radar_psd.png"
+    }
+  ],
+  "radar_info": {
+    "path": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/radar_info/cs_office.txt",
+    "pos_x": -1838,
+    "pos_y": 1858,
+    "scale": 4.1
+  },
+  "markers": [
+    {
+      "name": "ctspawn",
+      "label": "CT spawn",
+      "x": 0.16,
+      "y": 0.89
+    },
+    {
+      "name": "tspawn",
+      "label": "T spawn",
+      "x": 0.78,
+      "y": 0.3
+    },
+    {
+      "name": "hostage1",
+      "label": "Hostage 1",
+      "x": 0.84,
+      "y": 0.27
+    },
+    {
+      "name": "hostage2",
+      "label": "Hostage 2",
+      "x": 0.84,
+      "y": 0.48
+    },
+    {
+      "name": "hostage3",
+      "label": "Hostage 3",
+      "x": 0.91,
+      "y": 0.48
+    },
+    {
+      "name": "hostage4",
+      "label": "Hostage 4",
+      "x": 0.77,
+      "y": 0.48
+    },
+    {
+      "name": "hostage5",
+      "label": "Hostage 5",
+      "x": 0.77,
+      "y": 0.55
+    }
+  ],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_1_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_2_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_3_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_4_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_png.png"
+  ]
+}

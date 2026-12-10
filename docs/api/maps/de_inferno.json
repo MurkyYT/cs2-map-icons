@@ -1,0 +1,56 @@
+{
+  "key": "de_inferno",
+  "name": "Inferno",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_inferno.html",
+  "first_seen": "2025-12-28",
+  "archived": false,
+  "hash": "71321f75",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_inferno.png",
+  "radars": [
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_inferno_radar_psd.png"
+    }
+  ],
+  "radar_info": {
+    "path": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/radar_info/de_inferno.txt",
+    "pos_x": -2087,
+    "pos_y": 3870,
+    "scale": 4.9
+  },
+  "markers": [
+    {
+      "name": "ctspawn",
+      "label": "CT spawn",
+      "x": 0.9,
+      "y": 0.35
+    },
+    {
+      "name": "tspawn",
+      "label": "T spawn",
+      "x": 0.1,
+      "y": 0.67
+    },
+    {
+      "name": "bomba",
+      "label": "bomba",
+      "x": 0.81,
+      "y": 0.69
+    },
+    {
+      "name": "bombb",
+      "label": "bombb",
+      "x": 0.49,
+      "y": 0.22
+    }
+  ],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_1_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_2_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_3_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_4_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_png.png"
+  ]
+}

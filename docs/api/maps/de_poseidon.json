@@ -1,0 +1,46 @@
+{
+  "key": "de_poseidon",
+  "name": "Poseidon",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_poseidon.html",
+  "first_seen": "2026-01-28",
+  "archived": false,
+  "hash": "2270aa4b",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_poseidon.png",
+  "radars": [
+    {
+      "label": "Main (f3ba)",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_poseidon_radar_tga_f3ba7cb5.png"
+    },
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_poseidon_radar_tga.png"
+    },
+    {
+      "label": "Spectate",
+      "level": "spectate",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_poseidon_radar_spectate_tga.png"
+    }
+  ],
+  "radar_info": {
+    "path": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/radar_info/de_poseidon.txt",
+    "pos_x": -1046.3943,
+    "pos_y": 1166.3942,
+    "scale": 3.0124886,
+    "verticalsections": {
+      "default": {
+        "AltitudeMax": 16384,
+        "AltitudeMin": -16384
+      }
+    }
+  },
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_3_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_2_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_1_png.png"
+  ]
+}

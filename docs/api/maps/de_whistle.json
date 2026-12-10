@@ -1,0 +1,22 @@
+{
+  "key": "de_whistle",
+  "name": "Whistle",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_whistle.html",
+  "first_seen": null,
+  "archived": true,
+  "hash": "673583e5-25397",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_whistle.png",
+  "radars": [
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_whistle_radar.png"
+    }
+  ],
+  "radar_info": null,
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_whistle_png.png"
+  ]
+}

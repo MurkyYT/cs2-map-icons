@@ -1,0 +1,36 @@
+{
+  "key": "de_debris",
+  "name": "Debris",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_debris.html",
+  "first_seen": "2026-07-09",
+  "archived": false,
+  "hash": "624893ad",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_debris.png",
+  "radars": [
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_debris_radar_tga.png"
+    }
+  ],
+  "radar_info": {
+    "path": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/radar_info/de_debris.txt",
+    "pos_x": -3015.2393,
+    "pos_y": 2919.2393,
+    "scale": 1.9445695,
+    "verticalsections": {
+      "default": {
+        "AltitudeMax": 16384,
+        "AltitudeMin": -16384
+      }
+    }
+  },
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_3_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_2_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_1_png.png"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "key": "de_edin",
+  "name": "Edin",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_edin.html",
+  "first_seen": null,
+  "archived": true,
+  "hash": "67358320-2635a",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_edin.png",
+  "radars": [
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_edin_radar.png"
+    }
+  ],
+  "radar_info": null,
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_edin_png.png"
+  ]
+}

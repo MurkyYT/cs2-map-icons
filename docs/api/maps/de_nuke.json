@@ -1,0 +1,71 @@
+{
+  "key": "de_nuke",
+  "name": "Nuke",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_nuke.html",
+  "first_seen": "2025-12-28",
+  "archived": false,
+  "hash": "1fc2d02c",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_nuke.png",
+  "radars": [
+    {
+      "label": "Lower",
+      "level": "lower",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_nuke_lower_radar_psd.png"
+    },
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_nuke_radar_psd.png"
+    }
+  ],
+  "radar_info": {
+    "path": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/radar_info/de_nuke.txt",
+    "pos_x": -3453,
+    "pos_y": 2887,
+    "scale": 7,
+    "verticalsections": {
+      "default": {
+        "AltitudeMax": 10000,
+        "AltitudeMin": -495
+      },
+      "lower": {
+        "AltitudeMax": -495,
+        "AltitudeMin": -10000
+      }
+    }
+  },
+  "markers": [
+    {
+      "name": "ctspawn",
+      "label": "CT spawn",
+      "x": 0.82,
+      "y": 0.45
+    },
+    {
+      "name": "tspawn",
+      "label": "T spawn",
+      "x": 0.19,
+      "y": 0.54
+    },
+    {
+      "name": "bomba",
+      "label": "bomba",
+      "x": 0.58,
+      "y": 0.48
+    },
+    {
+      "name": "bombb",
+      "label": "bombb",
+      "x": 0.58,
+      "y": 0.58
+    }
+  ],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_1_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_2_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_3_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_4_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_png.png"
+  ]
+}

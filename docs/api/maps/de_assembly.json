@@ -1,0 +1,16 @@
+{
+  "key": "de_assembly",
+  "name": "Assembly",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_assembly.html",
+  "first_seen": null,
+  "archived": true,
+  "hash": "667bc0a5-19fa9",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_assembly.png",
+  "radars": [],
+  "radar_info": null,
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_assembly_png.png"
+  ]
+}

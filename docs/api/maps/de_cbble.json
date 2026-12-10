@@ -1,0 +1,57 @@
+{
+  "key": "de_cbble",
+  "name": "Cobblestone",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_cbble.html",
+  "first_seen": "2025-12-28",
+  "archived": false,
+  "hash": "6e4c220a",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_cbble.png",
+  "radars": [
+    {
+      "label": "Main (PSD)",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_cbble_radar_psd.png"
+    },
+    {
+      "label": "Main (TGA)",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_cbble_radar_tga.png"
+    }
+  ],
+  "radar_info": {
+    "path": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/radar_info/de_cbble.txt",
+    "pos_x": -3615,
+    "pos_y": 2712,
+    "scale": 4.724792
+  },
+  "markers": [
+    {
+      "name": "ctspawn",
+      "label": "CT spawn",
+      "x": 0.264,
+      "y": 0.778
+    },
+    {
+      "name": "tspawn",
+      "label": "T spawn",
+      "x": 0.457,
+      "y": 0.121
+    },
+    {
+      "name": "bomba",
+      "label": "bomba",
+      "x": 0.25,
+      "y": 0.67
+    },
+    {
+      "name": "bombb",
+      "label": "bombb",
+      "x": 0.66,
+      "y": 0.65
+    }
+  ],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cbble_png.png"
+  ]
+}

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+Hebrew:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Cyrillic */
+    html.lang-cyr body, html.lang-cyr .pill, html.lang-cyr .card-name,
+    html.lang-cyr .no-results, html.lang-cyr .logo, html.lang-cyr .section-label,
+    html.lang-cyr .map-title, html.lang-cyr .lang-btn, html.lang-cyr .lang-option,
+    html.lang-cyr header, html.lang-cyr .hero h1, html.lang-cyr .hero p,
+    html.lang-cyr .card-mode-badge, html.lang-cyr .topbar-mode
+    { font-family: 'Noto Sans', sans-serif !important; letter-spacing: 0 !important; }
+
+    /* CJK */
+    html.lang-cjk body, html.lang-cjk .pill, html.lang-cjk .card-name,
+    html.lang-cjk .no-results, html.lang-cjk .logo, html.lang-cjk .section-label,
+    html.lang-cjk .map-title, html.lang-cjk .lang-btn, html.lang-cjk .lang-option,
+    html.lang-cjk header, html.lang-cjk .hero h1, html.lang-cjk .hero p,
+    html.lang-cjk .card-mode-badge, html.lang-cjk .topbar-mode
+    { font-family: 'Noto Sans SC', sans-serif !important; letter-spacing: 0 !important; }
+
+    /* RTL (Hebrew/Arabic) */
+    html.lang-rtl body, html.lang-rtl .pill, html.lang-rtl .card-name,
+    html.lang-rtl .no-results, html.lang-rtl .logo, html.lang-rtl .section-label,
+    html.lang-rtl .map-title, html.lang-rtl .lang-btn, html.lang-rtl .lang-option,
+    html.lang-rtl header, html.lang-rtl .hero h1, html.lang-rtl .hero p,
+    html.lang-rtl .card-mode-badge, html.lang-rtl .topbar-mode
+    { font-family: 'Noto Sans Hebrew', sans-serif !important; letter-spacing: 0 !important; }
+
+    /* RTL layout */
+    html[dir="rtl"] body            { direction: rtl; }
+    html[dir="rtl"] .header-inner   { flex-direction: row-reverse; }
+    html[dir="rtl"] .card-mode-badge{ left: auto; right: 8px; }
+    html[dir="rtl"] .card-icon      { right: auto; left: 8px; }
+    html[dir="rtl"] .topbar         { flex-direction: row-reverse; }
+    html[dir="rtl"] .topbar-right   { margin-left: 0; margin-right: auto; }
+    html[dir="rtl"] .sidebar        { border-left: none; border-right: 1px solid var(--border); }
+    html[dir="rtl"] .dl-card-label  { flex-direction: row-reverse; }
+    html[dir="rtl"] .map-nav        { flex-direction: row-reverse; }
+    html[dir="rtl"] footer          { flex-direction: row-reverse; }
+    html[dir="rtl"] .meta-table td:first-child { padding-right: 0; padding-left: 1rem; }
+    html[dir="rtl"] .search-wrap svg { left: auto; right: 10px; }
+    html[dir="rtl"] #search         { padding: 7px 34px 7px 12px; }
+
+    :root {
+      --bg:      #0d0e10;
+      --bg2:     #13151a;
+      --bg3:     #1c1f28;
+      --surface: #1e2130;
+      --border:  #2a2d3a;
+      --accent:  #f0b84b;
+      --accent2: #e05252;
+      --text:    #dde2ee;
+      --muted:   #6b7080;
+      --radius:  6px;
+      --card-w:  280px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      background-image:
+        repeating-linear-gradient(0deg,   transparent, transparent 39px, #ffffff04 39px, #ffffff04 40px),
+        repeating-linear-gradient(90deg,  transparent, transparent 39px, #ffffff04 39px, #ffffff04 40px);
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Language switcher */
+    .lang-switcher { position: relative; flex-shrink: 0; }
+    .lang-btn {
+      display: flex; align-items: center; gap: 5px;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--text);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem; font-weight: 600; letter-spacing: .06em;
+      padding: 5px 10px; cursor: pointer; transition: border-color .15s;
+    }
+    .lang-btn:hover { border-color: var(--accent); }
+    .lang-btn svg { opacity: .5; }
+    .lang-dropdown {
+      display: none; position: absolute; top: calc(100% + 6px); right: 0;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      min-width: 150px; z-index: 200;
+      box-shadow: 0 8px 24px rgba(0,0,0,.5);
+    }
+    html[dir="rtl"] .lang-dropdown { right: auto; left: 0; }
+    .lang-dropdown.open { display: block; }
+    .lang-option {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 12px; font-size: .8rem; cursor: pointer;
+      transition: background .12s; white-space: nowrap;
+    }
+    .lang-option:hover { background: var(--bg3); }
+    .lang-option.active { color: var(--accent); }
+    .lang-option .lang-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .6rem; color: var(--muted); margin-left: 8px;
+    }
+    .star-btn {
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--text);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem; font-weight: 600; letter-spacing: .06em;
+      padding: 5px 10px; white-space: nowrap;
+      transition: border-color .15s, color .15s;
+    }
+    .star-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .star-btn svg { fill: currentColor; }
+    .star-count {
+      font-family: 'JetBrains Mono', monospace; font-size: .65rem; color: var(--muted);
+      border-left: 1px solid var(--border); padding-left: 6px;
+    }
+    .star-count:empty { display: none; }
+    html[dir="rtl"] .star-count {
+      border-left: none; padding-left: 0;
+      border-right: 1px solid var(--border); padding-right: 6px;
+    }
+    .nav-link {
+      font-family: 'Barlow Condensed', sans-serif; font-size: .75rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase; color: var(--text);
+      padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--bg3); white-space: nowrap; transition: border-color .15s, color .15s;
+    }
+    .nav-link:hover { border-color: var(--accent); color: var(--accent); }
+    .badge {
+      display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 3px; margin-left: 6px; vertical-align: middle; line-height: 1.4;
+    }
+    .badge-new { background: #6bbf6b; color: #000; }
+    .badge-archived { border: 1px solid var(--muted); color: var(--muted); }
+    html[dir="rtl"] .badge { margin-left: 0; margin-right: 6px; }
+  </style>
+  <title>Page not found – CS2 Map Icons</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/x-icon" href="https://developer.valvesoftware.com/w/images/6/61/Csgo_icon_competitive.png">
+  <style>
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(13,14,16,.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 1rem; padding: 0 2rem; height: 48px;
+    }
+    .topbar-home {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+      color: var(--accent); font-size: .95rem; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .topbar-home:hover { text-decoration: underline; }
+    .topbar-sep { color: var(--muted); }
+    .topbar-title { font-family: 'JetBrains Mono', monospace; font-size: .72rem; }
+    .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
+    .doc { max-width: 900px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+    .doc h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; margin-bottom: .6rem; }
+    .doc h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.4rem; margin: 2rem 0 .5rem; }
+    .doc p, .doc li { color: var(--muted); max-width: 720px; margin-bottom: .6rem; }
+    .doc ul { padding-left: 1.2rem; }
+    .doc a { color: var(--accent); }
+    .doc a:hover { text-decoration: underline; }
+    .doc code { font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: var(--accent); }
+    .doc pre {
+      background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: .8rem 1rem; overflow-x: auto; margin: .6rem 0 1rem;
+    }
+    .doc pre code { color: var(--text); font-size: .74rem; line-height: 1.55; }
+    .doc table { border-collapse: collapse; width: 100%; margin: .6rem 0 1rem; font-size: .82rem; }
+    .doc th, .doc td { text-align: left; padding: .4rem .8rem .4rem 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .doc th { font-family: 'Barlow Condensed', sans-serif; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .doc td:last-child { color: var(--muted); }
+    @media (max-width: 600px) { .doc { padding: 1.5rem 1rem 3rem; } }</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="topbar-home" href="https://murkyyt.github.io/cs2-map-icons/">CS2</a>
+  <span class="topbar-sep">/</span>
+  <span class="topbar-title" data-i18n="notFound">404</span>
+  <div class="topbar-right"><a class="nav-link" href="https://murkyyt.github.io/cs2-map-icons/changelog.html" data-i18n="changelog">Update log</a>
+    <a class="star-btn" href="https://github.com/MurkyYT/cs2-map-icons" target="_blank" rel="noopener" title="Star on GitHub">
+      <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+      <span>Star</span><span class="star-count" id="star-count"></span>
+    </a>
+    <div class="lang-switcher">
+      <button class="lang-btn" onclick="toggleLangDropdown(event)" aria-label="Select language">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <span id="lang-btn-label">EN</span>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="lang-dropdown" id="lang-dropdown">
+        <div class="lang-option" data-lang="en" onclick="chooseLang('en')">
+          English<span class="lang-code">EN</span>
+        </div>
+        <div class="lang-option" data-lang="he" onclick="chooseLang('he')">
+          עברית<span class="lang-code">HE</span>
+        </div>
+        <div class="lang-option" data-lang="ru" onclick="chooseLang('ru')">
+          Русский<span class="lang-code">RU</span>
+        </div>
+      </div>
+    </div></div>
+</div>
+<main class="doc">
+  <h1>Page not found</h1>
+  <p>That page doesn't exist. Try the <a href="https://murkyyt.github.io/cs2-map-icons/">map list</a> or the <a href="https://murkyyt.github.io/cs2-map-icons/usage.html">API docs</a>.</p>
+  <div id="suggest"></div>
+</main>
+<footer>
+  <span><a href="https://github.com/MurkyYT/cs2-map-icons">MurkyYT/cs2-map-icons</a> · <span data-i18n="notAffiliated">not affiliated with valve</span></span>
+  <span>Thu, 10 Dec 2026 20:36:52 GMT</span>
+</footer>
+
+<script>
+(function() {
+  const LANG_DATA   = {"en":{"nativeName":"English","script":"latin","dir":"ltr","siteTitle":"CS2 Map Icons","heroTitle2":"Map Icons","heroDesc":"All {{n}} maps auto-extracted from the game VPK on every update. Icons, radars and screenshots available as raw PNGs.","searchPlaceholder":"Search maps…","filterAll":"All","filterDefuse":"Defuse","filterHostage":"Hostage","filterArms":"Arms Race","filterMenu":"Menu","filterRush":"Rush","showingOf":"Showing {{vis}} of {{tot}} maps","noMaps":"No maps found","builtOn":"Built","maps":"maps","footer":"Auto-generated from <a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · Data sourced from Counter-Strike 2 game files · Not affiliated with Valve Corporation","modeLabel":"Mode","keyLabel":"Key","screenshotsLabel":"Screenshots","radarsLabel":"Radars","vpkHashLabel":"VPK Hash","iconLabel":"Icon","radarLabel":"Radar","assetsSection":"Assets","mapIcon":"Map Icon","screenshot":"Screenshot","allMaps":"ALL MAPS","notAffiliated":"not affiliated with valve","noScreenshots":"no screenshots available","changelog":"Update log","changelogTitle":"Update log","changelogDesc":"Every game manifest that changed map assets, generated from git history.","changelogEmpty":"No updates recorded yet.","latestBuild":"latest build","release":"release","newMaps":"New maps","removedMaps":"Removed from game files","clIcons":"Icons","clRadars":"Radars","clScreenshots":"Screenshots","clRadarInfo":"Radar info","noAssetChanges":"No map asset changes detected in this manifest.","relatedMaps":"Related maps","radarInfo":"Radar info"},"he":{"nativeName":"עברית","script":"rtl","dir":"rtl","siteTitle":"CS2 אייקוני מפות","heroTitle2":"אייקוני מפות","heroDesc":"כל {{n}} המפות נשלפות אוטומטית מה-VPK של המשחק בכל עדכון. אייקונים, מכ\"מים וצילומי מסך זמינים כ-PNG.","searchPlaceholder":"חיפוש מפות…","filterAll":"הכל","filterDefuse":"פצצה","filterHostage":"בני ערובה","filterArms":"מרוץ חימוש","filterMenu":"תפריט","filterRush":"רא'ש","showingOf":"מציג {{vis}} מתוך {{tot}} מפות","noMaps":"לא נמצאו מפות","builtOn":"נוצר ב-","maps":"מפות","footer":"נוצר אוטומטית מ-<a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · נתונים מקובצי Counter-Strike 2 · אינו קשור ל-Valve Corporation","modeLabel":"מצב","keyLabel":"מפתח","screenshotsLabel":"צילומי מסך","radarsLabel":"מכ\"מים","vpkHashLabel":"VPK האש","iconLabel":"אייקון","radarLabel":"מכ\"ם","assetsSection":"קבצים","mapIcon":"אייקון מפה","screenshot":"צילום מסך","allMaps":"כל המפות","notAffiliated":"אינו קשור ל-valve","noScreenshots":"אין צילומי מסך זמינים"},"ru":{"nativeName":"Русский","script":"cyr","dir":"ltr","siteTitle":"CS2 Иконки карт","heroTitle2":"Иконки карт","heroDesc":"Все {{n}} карт автоматически извлекаются из VPK при каждом обновлении. Иконки, радары и скриншоты доступны в формате PNG.","searchPlaceholder":"Поиск карт…","filterAll":"Все","filterDefuse":"Разминирование","filterHostage":"Заложники","filterArms":"Гонка вооружений","filterMenu":"Меню","filterRush":"Раш","showingOf":"Показано {{vis}} из {{tot}} карт","noMaps":"Карты не найдены","builtOn":"Сборка","maps":"карт","footer":"Автогенерация из <a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · Данные из файлов Counter-Strike 2 · Не связано с Valve Corporation","modeLabel":"Режим","keyLabel":"Ключ","screenshotsLabel":"Скриншоты","radarsLabel":"Радары","vpkHashLabel":"VPK хэш","iconLabel":"Иконка","radarLabel":"Радар","assetsSection":"Материалы","mapIcon":"Иконка карты","screenshot":"Скриншот","allMaps":"ВСЕ КАРТЫ","notAffiliated":"не связано с valve","noScreenshots":"скриншоты недоступны"}};
+  const LANG_KEYS   = ["en","he","ru"];
+  const DEFAULT     = 'en';
+  const STORAGE_KEY = 'cs2mi_lang';
+  const IS_MAP_PAGE = true;
+
+  // {{var}} interpolation
+  function interp(str, vars) {
+    return str.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] !== undefined ? vars[k] : '');
+  }
+
+  function t(lang, key, vars) {
+    const val = (LANG_DATA[lang] && LANG_DATA[lang][key] !== undefined)
+      ? LANG_DATA[lang][key]
+      : (LANG_DATA[DEFAULT][key] || key);
+    return vars ? interp(val, vars) : val;
+  }
+
+  function hasKey(lang, key) {
+    return (LANG_DATA[lang] && LANG_DATA[lang][key] !== undefined) ||
+           (LANG_DATA[DEFAULT] && LANG_DATA[DEFAULT][key] !== undefined);
+  }
+
+  function detectLang() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored && LANG_KEYS.includes(stored)) return stored;
+    const browser = (navigator.language || '').slice(0, 2).toLowerCase();
+    return LANG_KEYS.includes(browser) ? browser : DEFAULT;
+  }
+
+  // script -> html class
+  const SCRIPT_CLASS = { cyr: 'lang-cyr', cjk: 'lang-cjk', rtl: 'lang-rtl' };
+
+  function applyLang(lang) {
+    const data = LANG_DATA[lang] || LANG_DATA[DEFAULT];
+
+    // text content
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key  = el.dataset.i18n;
+      const vars = el.dataset.i18nVars ? JSON.parse(el.dataset.i18nVars) : undefined;
+      if (!hasKey(lang, key)) return;   // no translation anywhere: keep the inline English
+      el.textContent = t(lang, key, vars);
+    });
+
+    // placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      el.placeholder = t(lang, el.dataset.i18nPlaceholder);
+    });
+
+    // html content
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key  = el.dataset.i18nHtml;
+      const vars = el.dataset.i18nVars ? JSON.parse(el.dataset.i18nVars) : undefined;
+      const val  = (LANG_DATA[lang] && LANG_DATA[lang][key]) || (LANG_DATA[DEFAULT][key] || '');
+      el.innerHTML = vars ? interp(val, vars) : val;
+    });
+
+    // filter pills (index only)
+    if (!IS_MAP_PAGE) {
+      const pillMap = {
+        'all':         'filterAll',
+        'Bomb Defuse': 'filterDefuse',
+        'Hostage':     'filterHostage',
+        'Arms Race':   'filterArms',
+        'Menu':        'filterMenu',
+        'Rush':        'filterRush',
+      };
+      document.querySelectorAll('.pill').forEach(pill => {
+        const key = pillMap[pill.dataset.mode];
+        if (key) pill.textContent = t(lang, key);
+      });
+    }
+
+    // mode badges
+    const badgeMap = {
+      'Bomb Defuse': t(lang, 'filterDefuse'),
+      'Hostage':     t(lang, 'filterHostage'),
+      'Arms Race':   t(lang, 'filterArms'),
+      'Menu':        t(lang, 'filterMenu'),
+      'Rush':        t(lang, 'filterRush'),
+    };
+    document.querySelectorAll('[data-badge-mode]').forEach(badge => {
+      const translated = badgeMap[badge.dataset.badgeMode];
+      if (translated) badge.textContent = translated;
+    });
+
+    // switcher state
+    document.querySelectorAll('.lang-option').forEach(opt =>
+      opt.classList.toggle('active', opt.dataset.lang === lang));
+    const btnLabel = document.getElementById('lang-btn-label');
+    if (btnLabel) btnLabel.textContent = lang.toUpperCase();
+
+    // document lang / script / direction
+    document.documentElement.lang = lang;
+    document.documentElement.classList.remove('lang-cyr', 'lang-cjk', 'lang-rtl');
+    const script = data.script || 'latin';
+    if (SCRIPT_CLASS[script]) document.documentElement.classList.add(SCRIPT_CLASS[script]);
+    const dir = data.dir || 'ltr';
+    document.documentElement.setAttribute('dir', dir);
+  }
+
+  function setLang(lang) {
+    localStorage.setItem(STORAGE_KEY, lang);
+    applyLang(lang);
+  }
+
+  window.toggleLangDropdown = function(e) {
+    e.stopPropagation();
+    document.getElementById('lang-dropdown').classList.toggle('open');
+  };
+  window.chooseLang = function(lang) {
+    setLang(lang);
+    document.getElementById('lang-dropdown').classList.remove('open');
+  };
+  document.addEventListener('click', () =>
+    document.getElementById('lang-dropdown')?.classList.remove('open'));
+
+  const currentLang = detectLang();
+  document.addEventListener('DOMContentLoaded', () => applyLang(currentLang));
+})();
+</script>
+
+<script>
+(function() {
+  const el = document.getElementById('star-count');
+  if (!el) return;
+  const KEY = 'cs2mi_stars';
+  try {
+    const c = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (c) el.textContent = c.n;
+    if (c && Date.now() - c.t < 3600000) return;
+  } catch (e) {}
+  fetch('https://api.github.com/repos/MurkyYT/cs2-map-icons')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => {
+      el.textContent = d.stargazers_count;
+      try { localStorage.setItem(KEY, JSON.stringify({ n: d.stargazers_count, t: Date.now() })); } catch (e) {}
+    })
+    .catch(() => {});
+})();
+</script>
+<script>
+(function () {
+  var slug = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '')
+    .replace(/\.html?$/, '').toLowerCase();
+  var words = slug.split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3; });
+  if (!words.length) return;
+  fetch('https://murkyyt.github.io/cs2-map-icons/api/maps.json').then(function (r) { return r.json(); }).then(function (d) {
+    var keys = Object.keys(d.maps).filter(function (k) {
+      return words.some(function (w) { return k.indexOf(w) !== -1; });
+    }).slice(0, 6);
+    if (!keys.length) return;
+    var box = document.getElementById('suggest');
+    var p = document.createElement('p'); p.textContent = 'Did you mean:'; box.appendChild(p);
+    var ul = document.createElement('ul');
+    keys.forEach(function (k) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = 'https://murkyyt.github.io/cs2-map-icons/maps/' + k + '.html';
+      a.textContent = (d.maps[k].display_name || k) + ' (' + k + ')';
+      li.appendChild(a); ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

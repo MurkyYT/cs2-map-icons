@@ -1,0 +1,16 @@
+{
+  "key": "de_basalt",
+  "name": "Basalt",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_basalt.html",
+  "first_seen": null,
+  "archived": true,
+  "hash": "6735622e-242cc",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_basalt.png",
+  "radars": [],
+  "radar_info": null,
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_basalt_png.png"
+  ]
+}

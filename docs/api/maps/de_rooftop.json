@@ -1,0 +1,22 @@
+{
+  "key": "de_rooftop",
+  "name": "Rooftop",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_rooftop.html",
+  "first_seen": null,
+  "archived": true,
+  "hash": "68ded7ba-1948a",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_rooftop.png",
+  "radars": [
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_rooftop_radar.png"
+    }
+  ],
+  "radar_info": null,
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_rooftop_png.png"
+  ]
+}

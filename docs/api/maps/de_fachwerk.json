@@ -1,0 +1,42 @@
+{
+  "key": "de_fachwerk",
+  "name": "Fachwerk",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_fachwerk.html",
+  "first_seen": "2026-07-09",
+  "archived": true,
+  "hash": "f7ab1989",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_fachwerk.png",
+  "radars": [
+    {
+      "label": "Main (e7f1)",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_fachwerk_radar_tga_e7f1da5c.png"
+    },
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_fachwerk_radar_tga.png"
+    }
+  ],
+  "radar_info": {
+    "path": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/radar_info/de_fachwerk.txt",
+    "pos_x": -2311.0767,
+    "pos_y": 2874.6204,
+    "scale": 2.5537856,
+    "verticalsections": {
+      "default": {
+        "AltitudeMax": 16384,
+        "AltitudeMin": -16384
+      }
+    }
+  },
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_4_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_3_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_2_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_1_png.png"
+  ]
+}

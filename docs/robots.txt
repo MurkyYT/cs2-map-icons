@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://murkyyt.github.io/cs2-map-icons/sitemap.xml

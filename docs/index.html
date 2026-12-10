@@ -10,8 +10,7 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    
-    
+    /* Cyrillic */
     html.lang-cyr body, html.lang-cyr .pill, html.lang-cyr .card-name,
     html.lang-cyr .no-results, html.lang-cyr .logo, html.lang-cyr .section-label,
     html.lang-cyr .map-title, html.lang-cyr .lang-btn, html.lang-cyr .lang-option,
@@ -19,7 +18,7 @@
     html.lang-cyr .card-mode-badge, html.lang-cyr .topbar-mode
     { font-family: 'Noto Sans', sans-serif !important; letter-spacing: 0 !important; }
 
-    
+    /* CJK */
     html.lang-cjk body, html.lang-cjk .pill, html.lang-cjk .card-name,
     html.lang-cjk .no-results, html.lang-cjk .logo, html.lang-cjk .section-label,
     html.lang-cjk .map-title, html.lang-cjk .lang-btn, html.lang-cjk .lang-option,
@@ -27,7 +26,7 @@
     html.lang-cjk .card-mode-badge, html.lang-cjk .topbar-mode
     { font-family: 'Noto Sans SC', sans-serif !important; letter-spacing: 0 !important; }
 
-    
+    /* RTL (Hebrew/Arabic) */
     html.lang-rtl body, html.lang-rtl .pill, html.lang-rtl .card-name,
     html.lang-rtl .no-results, html.lang-rtl .logo, html.lang-rtl .section-label,
     html.lang-rtl .map-title, html.lang-rtl .lang-btn, html.lang-rtl .lang-option,
@@ -35,7 +34,7 @@
     html.lang-rtl .card-mode-badge, html.lang-rtl .topbar-mode
     { font-family: 'Noto Sans Hebrew', sans-serif !important; letter-spacing: 0 !important; }
 
-    
+    /* RTL layout */
     html[dir="rtl"] body            { direction: rtl; }
     html[dir="rtl"] .header-inner   { flex-direction: row-reverse; }
     html[dir="rtl"] .card-mode-badge{ left: auto; right: 8px; }
@@ -76,7 +75,7 @@
     }
     a { color: inherit; text-decoration: none; }
 
-    
+    /* Language switcher */
     .lang-switcher { position: relative; flex-shrink: 0; }
     .lang-btn {
       display: flex; align-items: center; gap: 5px;
@@ -135,10 +134,32 @@
       background: var(--bg3); white-space: nowrap; transition: border-color .15s, color .15s;
     }
     .nav-link:hover { border-color: var(--accent); color: var(--accent); }
+    .badge {
+      display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 3px; margin-left: 6px; vertical-align: middle; line-height: 1.4;
+    }
+    .badge-new { background: #6bbf6b; color: #000; }
+    .badge-archived { border: 1px solid var(--muted); color: var(--muted); }
+    html[dir="rtl"] .badge { margin-left: 0; margin-right: 6px; }
   </style>
-  <title>CS2 Map Icons</title>
+  <title>CS2 Map Icons – Radars, Icons & Screenshots for All Counter-Strike 2 Maps</title>
   <link rel="icon" type="image/x-icon" href="https://developer.valvesoftware.com/w/images/6/61/Csgo_icon_competitive.png">
-  <meta name="description" content="51 Counter-Strike 2 maps - icons, radars, screenshots.">
+  
+  <meta name="description" content="Download radar images, map icons and screenshots for all 51 Counter-Strike 2 maps, auto-extracted from the game files after every update.">
+  <link rel="canonical" href="https://murkyyt.github.io/cs2-map-icons/">
+  <link rel="alternate" type="application/atom+xml" title="CS2 Map Icons - Update log" href="https://murkyyt.github.io/cs2-map-icons/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CS2 Map Icons">
+  <meta property="og:title" content="CS2 Map Icons – Radars, Icons &amp; Screenshots for All Counter-Strike 2 Maps">
+  <meta property="og:description" content="Download radar images, map icons and screenshots for all 51 Counter-Strike 2 maps, auto-extracted from the game files after every update.">
+  <meta property="og:url" content="https://murkyyt.github.io/cs2-map-icons/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CS2 Map Icons – Radars, Icons &amp; Screenshots for All Counter-Strike 2 Maps">
+  <meta name="twitter:description" content="Download radar images, map icons and screenshots for all 51 Counter-Strike 2 maps, auto-extracted from the game files after every update.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_agency_png.png">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_agency_png.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CS2 Map Icons","url":"https://murkyyt.github.io/cs2-map-icons/","description":"Radars, icons and screenshots for 51 Counter-Strike 2 maps."}</script>
   <style>
     header {
       position: sticky; top: 0; z-index: 100;
@@ -263,6 +284,31 @@
     }
     footer a { color: var(--accent); }
     footer a:hover { text-decoration: underline; }
+    .card-status { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
+    .card-status .badge { margin: 0; }
+    html[dir="rtl"] .card-status { right: auto; left: 8px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .toolbar .results-info { margin-bottom: 0; }
+    .sort-wrap { display: flex; align-items: center; gap: .5rem; font-size: .75rem; color: var(--muted); }
+    #sort {
+      background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius);
+      color: var(--text); font-family: inherit; font-size: .8rem; padding: 4px 8px;
+    }
+    .recent { margin-bottom: 1.5rem; }
+    .recent-h {
+      font-family: 'Barlow Condensed', sans-serif; font-size: .68rem; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: .5rem;
+    }
+    .recent-row { display: flex; gap: .6rem; overflow-x: auto; padding-bottom: .4rem; }
+    .recent-card {
+      flex: 0 0 auto; width: 170px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+      transition: border-color .15s;
+    }
+    .recent-card:hover { border-color: var(--accent); }
+    .recent-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .recent-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .95rem; padding: .3rem .6rem 0; }
+    .recent-date { font-family: 'JetBrains Mono', monospace; font-size: .6rem; color: var(--muted); padding: 0 .6rem .4rem; }
     @media (max-width: 700px) {
       .header-inner { flex-wrap: wrap; height: auto; padding: .6rem 0; gap: .5rem; }
       .header-right { display: none; }
@@ -297,10 +343,11 @@
     </div>
 
     <div class="header-right">
-      <span data-i18n="builtOn">Built</span> Tue, 08 Dec 2026 12:08:25 GMT &nbsp;·&nbsp;
+      <span data-i18n="builtOn">Built</span> Thu, 10 Dec 2026 20:36:52 GMT &nbsp;·&nbsp;
       <a href="https://github.com/MurkyYT/cs2-map-icons" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
     <a class="nav-link" href="changelog.html" data-i18n="changelog">Update log</a>
+    <a class="nav-link" href="usage.html" data-i18n="apiDocs">API</a>
     
     <a class="star-btn" href="https://github.com/MurkyYT/cs2-map-icons" target="_blank" rel="noopener" title="Star on GitHub">
       <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
@@ -339,14 +386,59 @@
 </section>
 
 <main class="grid-wrap">
-  <div class="results-info" id="results-info"></div>
+  
+  <section class="recent" id="recent">
+    <h2 class="recent-h" data-i18n="recentlyAdded">Recently added</h2>
+    <div class="recent-row">
+      <a class="recent-card" href="maps/rush_001.html">
+        <img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_1_png.png" alt="" loading="lazy">
+        <span class="recent-name">Complex</span>
+        <span class="recent-date">2026-09-23</span>
+      </a>
+      <a class="recent-card" href="maps/de_boulder.html">
+        <img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_png.png" alt="" loading="lazy">
+        <span class="recent-name">Boulder</span>
+        <span class="recent-date">2026-07-09</span>
+      </a>
+      <a class="recent-card" href="maps/de_debris.html">
+        <img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_png.png" alt="" loading="lazy">
+        <span class="recent-name">Debris</span>
+        <span class="recent-date">2026-07-09</span>
+      </a>
+      <a class="recent-card" href="maps/de_eldorado.html">
+        <img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_png_png_b87d1bfa.png" alt="" loading="lazy">
+        <span class="recent-name">El Dorado</span>
+        <span class="recent-date">2026-07-09</span>
+      </a>
+      <a class="recent-card" href="maps/de_fachwerk.html">
+        <img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_png.png" alt="" loading="lazy">
+        <span class="recent-name">Fachwerk</span>
+        <span class="recent-date">2026-07-09</span>
+      </a>
+      <a class="recent-card" href="maps/cs_shelter.html">
+        <img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_png.png" alt="" loading="lazy">
+        <span class="recent-name">Shelter</span>
+        <span class="recent-date">2026-07-09</span>
+      </a>
+    </div>
+  </section>
+  <div class="toolbar">
+    <div class="results-info" id="results-info"></div>
+    <label class="sort-wrap"><span data-i18n="sortBy">Sort</span>
+      <select id="sort">
+        <option value="az" data-i18n="sortAz">A–Z</option>
+        <option value="new" data-i18n="sortNew">Newest first</option>
+      </select>
+    </label>
+  </div>
   <div class="grid" id="grid">
     
-  <a class="card" href="maps/cs_agency.html" data-mode="Hostage" data-key="cs_agency" data-name="agency">
+  <a class="card" href="maps/cs_agency.html" data-mode="Hostage" data-key="cs_agency" data-name="agency" data-seen="" data-idx="0">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_agency_png.png" alt="Agency screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/cs_agency.png" alt="Agency icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#3a9bd5" data-badge-mode="Hostage">Hostage</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -355,11 +447,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/cs_alpine.html" data-mode="Hostage" data-key="cs_alpine" data-name="alpine">
+  <a class="card" href="maps/cs_alpine.html" data-mode="Hostage" data-key="cs_alpine" data-name="alpine" data-seen="2026-01-28" data-idx="1">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_alpine_png.png" alt="Alpine screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/cs_alpine.png" alt="Alpine icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#3a9bd5" data-badge-mode="Hostage">Hostage</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -368,11 +461,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_ancient.html" data-mode="Bomb Defuse" data-key="de_ancient" data-name="ancient" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_png.png"]'>
+  <a class="card" href="maps/de_ancient.html" data-mode="Bomb Defuse" data-key="de_ancient" data-name="ancient" data-seen="2025-12-28" data-idx="2" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_1_png.png" alt="Ancient screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_ancient.png" alt="Ancient icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -381,24 +475,26 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_ancient_night.html" data-mode="Bomb Defuse" data-key="de_ancient_night" data-name="ancient" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_png.png"]'>
+  <a class="card" href="maps/de_ancient_night.html" data-mode="Bomb Defuse" data-key="de_ancient_night" data-name="ancient (night)" data-seen="2025-12-28" data-idx="3" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_png.png"]'>
     <div class="card-image-wrap">
-      <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_1_png.png" alt="Ancient screenshot" loading="lazy">
-      <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_ancient_night.png" alt="Ancient icon" loading="lazy">
+      <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_1_png.png" alt="Ancient (Night) screenshot" loading="lazy">
+      <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_ancient_night.png" alt="Ancient (Night) icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_night_png.png"></span></div>
     </div>
     <div class="card-body">
-      <h2 class="card-name">Ancient</h2>
+      <h2 class="card-name">Ancient (Night)</h2>
       <code class="card-key">de_ancient_night</code>
     </div>
   </a>
 
-  <a class="card" href="maps/de_anubis.html" data-mode="Bomb Defuse" data-key="de_anubis" data-name="anubis" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_5_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_png.png"]'>
+  <a class="card" href="maps/de_anubis.html" data-mode="Bomb Defuse" data-key="de_anubis" data-name="anubis" data-seen="2025-12-28" data-idx="4" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_5_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_1_png.png" alt="Anubis screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_anubis.png" alt="Anubis icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_5_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -407,11 +503,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_assembly.html" data-mode="Bomb Defuse" data-key="de_assembly" data-name="assembly">
+  <a class="card" href="maps/de_assembly.html" data-mode="Bomb Defuse" data-key="de_assembly" data-name="assembly" data-seen="" data-idx="5">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_assembly_png.png" alt="Assembly screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_assembly.png" alt="Assembly icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -420,11 +517,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/ar_baggage.html" data-mode="Arms Race" data-key="ar_baggage" data-name="baggage" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_png.png"]'>
+  <a class="card" href="maps/ar_baggage.html" data-mode="Arms Race" data-key="ar_baggage" data-name="baggage" data-seen="2025-12-28" data-idx="6" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_1_png.png" alt="Baggage screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/ar_baggage.png" alt="Baggage icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e8a020" data-badge-mode="Arms Race">Arms Race</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_baggage_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -433,11 +531,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_basalt.html" data-mode="Bomb Defuse" data-key="de_basalt" data-name="basalt">
+  <a class="card" href="maps/de_basalt.html" data-mode="Bomb Defuse" data-key="de_basalt" data-name="basalt" data-seen="" data-idx="7">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_basalt_png.png" alt="Basalt screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_basalt.png" alt="Basalt icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -446,11 +545,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_boulder.html" data-mode="Bomb Defuse" data-key="de_boulder" data-name="boulder" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_5_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_1_png.png"]'>
+  <a class="card" href="maps/de_boulder.html" data-mode="Bomb Defuse" data-key="de_boulder" data-name="boulder" data-seen="2026-07-09" data-idx="8" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_5_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_1_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_png.png" alt="Boulder screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_boulder.png" alt="Boulder icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_5_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_1_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -459,11 +559,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_brewery.html" data-mode="Bomb Defuse" data-key="de_brewery" data-name="brewery">
+  <a class="card" href="maps/de_brewery.html" data-mode="Bomb Defuse" data-key="de_brewery" data-name="brewery" data-seen="" data-idx="9">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_brewery_png.png" alt="Brewery screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_brewery.png" alt="Brewery icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -472,11 +573,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_cache.html" data-mode="Bomb Defuse" data-key="de_cache" data-name="cache" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_png.png"]'>
+  <a class="card" href="maps/de_cache.html" data-mode="Bomb Defuse" data-key="de_cache" data-name="cache" data-seen="2026-04-29" data-idx="10" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_1_png.png" alt="Cache screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_cache.png" alt="Cache icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -485,11 +587,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_canals.html" data-mode="Bomb Defuse" data-key="de_canals" data-name="canals">
+  <a class="card" href="maps/de_canals.html" data-mode="Bomb Defuse" data-key="de_canals" data-name="canals" data-seen="" data-idx="11">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_canals_png.png" alt="Canals screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_canals.png" alt="Canals icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -498,11 +601,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_cbble.html" data-mode="Bomb Defuse" data-key="de_cbble" data-name="cobblestone">
+  <a class="card" href="maps/de_cbble.html" data-mode="Bomb Defuse" data-key="de_cbble" data-name="cobblestone" data-seen="2025-12-28" data-idx="12">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cbble_png.png" alt="Cobblestone screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_cbble.png" alt="Cobblestone icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       
     </div>
     <div class="card-body">
@@ -511,11 +615,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/rush_001.html" data-mode="Rush" data-key="rush_001" data-name="complex" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_png.png"]'>
+  <a class="card" href="maps/rush_001.html" data-mode="Rush" data-key="rush_001" data-name="complex" data-seen="2026-09-23" data-idx="13" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_1_png.png" alt="Complex screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/rush_001.png" alt="Complex icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e6437d" data-badge-mode="Rush">Rush</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/rush_001_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -524,11 +629,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_debris.html" data-mode="Bomb Defuse" data-key="de_debris" data-name="debris" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_1_png.png"]'>
+  <a class="card" href="maps/de_debris.html" data-mode="Bomb Defuse" data-key="de_debris" data-name="debris" data-seen="2026-07-09" data-idx="14" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_1_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_png.png" alt="Debris screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_debris.png" alt="Debris icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_debris_1_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -537,11 +643,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_dogtown.html" data-mode="Bomb Defuse" data-key="de_dogtown" data-name="dogtown">
+  <a class="card" href="maps/de_dogtown.html" data-mode="Bomb Defuse" data-key="de_dogtown" data-name="dogtown" data-seen="" data-idx="15">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dogtown_png.png" alt="Dogtown screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_dogtown.png" alt="Dogtown icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -550,11 +657,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_dust.html" data-mode="Bomb Defuse" data-key="de_dust" data-name="dust">
+  <a class="card" href="maps/de_dust.html" data-mode="Bomb Defuse" data-key="de_dust" data-name="dust" data-seen="2025-12-28" data-idx="16">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust_png.png" alt="Dust screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_dust.png" alt="Dust icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       
     </div>
     <div class="card-body">
@@ -563,11 +671,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_dust2.html" data-mode="Bomb Defuse" data-key="de_dust2" data-name="dust ii" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_png.png"]'>
+  <a class="card" href="maps/de_dust2.html" data-mode="Bomb Defuse" data-key="de_dust2" data-name="dust ii" data-seen="2025-12-28" data-idx="17" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_1_png.png" alt="Dust II screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_dust2.png" alt="Dust II icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -576,11 +685,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_edin.html" data-mode="Bomb Defuse" data-key="de_edin" data-name="edin">
+  <a class="card" href="maps/de_edin.html" data-mode="Bomb Defuse" data-key="de_edin" data-name="edin" data-seen="" data-idx="18">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_edin_png.png" alt="Edin screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_edin.png" alt="Edin icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -589,11 +699,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_eldorado.html" data-mode="Bomb Defuse" data-key="de_eldorado" data-name="el dorado" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_png_png_b87d1bfa.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_4_png_png_6142b759.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_3_png_png_128f61c0.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_2_png_png_e78910c.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_1_png_png_749d72f1.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_1_png.png"]'>
+  <a class="card" href="maps/de_eldorado.html" data-mode="Bomb Defuse" data-key="de_eldorado" data-name="el dorado" data-seen="2026-07-09" data-idx="19" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_png_png_b87d1bfa.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_4_png_png_6142b759.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_3_png_png_128f61c0.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_2_png_png_e78910c.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_1_png_png_749d72f1.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_1_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_png_png_b87d1bfa.png" alt="El Dorado screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_eldorado.png" alt="El Dorado icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_png_png_b87d1bfa.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_4_png_png_6142b759.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_3_png_png_128f61c0.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_2_png_png_e78910c.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_1_png_png_749d72f1.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_eldorado_1_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -602,11 +713,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_fachwerk.html" data-mode="Bomb Defuse" data-key="de_fachwerk" data-name="fachwerk" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_1_png.png"]'>
+  <a class="card" href="maps/de_fachwerk.html" data-mode="Bomb Defuse" data-key="de_fachwerk" data-name="fachwerk" data-seen="2026-07-09" data-idx="20" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_1_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_png.png" alt="Fachwerk screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_fachwerk.png" alt="Fachwerk icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_fachwerk_1_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -615,11 +727,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_golden.html" data-mode="Bomb Defuse" data-key="de_golden" data-name="golden">
+  <a class="card" href="maps/de_golden.html" data-mode="Bomb Defuse" data-key="de_golden" data-name="golden" data-seen="" data-idx="21">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_golden_png.png" alt="Golden screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_golden.png" alt="Golden icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -628,11 +741,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_grail.html" data-mode="Bomb Defuse" data-key="de_grail" data-name="grail">
+  <a class="card" href="maps/de_grail.html" data-mode="Bomb Defuse" data-key="de_grail" data-name="grail" data-seen="" data-idx="22">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_grail_png.png" alt="Grail screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_grail.png" alt="Grail icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -641,11 +755,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_inferno.html" data-mode="Bomb Defuse" data-key="de_inferno" data-name="inferno" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_png.png"]'>
+  <a class="card" href="maps/de_inferno.html" data-mode="Bomb Defuse" data-key="de_inferno" data-name="inferno" data-seen="2025-12-28" data-idx="23" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_1_png.png" alt="Inferno screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_inferno.png" alt="Inferno icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -654,11 +769,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/cs_italy.html" data-mode="Hostage" data-key="cs_italy" data-name="italy" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_0_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_png.png"]'>
+  <a class="card" href="maps/cs_italy.html" data-mode="Hostage" data-key="cs_italy" data-name="italy" data-seen="2025-12-28" data-idx="24" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_0_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_0_png.png" alt="Italy screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/cs_italy.png" alt="Italy icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#3a9bd5" data-badge-mode="Hostage">Hostage</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_0_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_italy_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -667,11 +783,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_jura.html" data-mode="Bomb Defuse" data-key="de_jura" data-name="jura">
+  <a class="card" href="maps/de_jura.html" data-mode="Bomb Defuse" data-key="de_jura" data-name="jura" data-seen="" data-idx="25">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_jura_png.png" alt="Jura screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_jura.png" alt="Jura icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -680,11 +797,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_lake.html" data-mode="Bomb Defuse" data-key="de_lake" data-name="lake">
+  <a class="card" href="maps/de_lake.html" data-mode="Bomb Defuse" data-key="de_lake" data-name="lake" data-seen="" data-idx="26">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_lake_png.png" alt="Lake screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_lake.png" alt="Lake icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -693,11 +811,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_memento.html" data-mode="Bomb Defuse" data-key="de_memento" data-name="memento">
+  <a class="card" href="maps/de_memento.html" data-mode="Bomb Defuse" data-key="de_memento" data-name="memento" data-seen="" data-idx="27">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_memento_png.png" alt="Memento screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_memento.png" alt="Memento icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -706,11 +825,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_mills.html" data-mode="Bomb Defuse" data-key="de_mills" data-name="mills">
+  <a class="card" href="maps/de_mills.html" data-mode="Bomb Defuse" data-key="de_mills" data-name="mills" data-seen="" data-idx="28">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mills_png.png" alt="Mills screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_mills.png" alt="Mills icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -719,11 +839,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_mirage.html" data-mode="Bomb Defuse" data-key="de_mirage" data-name="mirage" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_png.png"]'>
+  <a class="card" href="maps/de_mirage.html" data-mode="Bomb Defuse" data-key="de_mirage" data-name="mirage" data-seen="2025-12-28" data-idx="29" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_1_png.png" alt="Mirage screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_mirage.png" alt="Mirage icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -732,11 +853,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_nuke.html" data-mode="Bomb Defuse" data-key="de_nuke" data-name="nuke" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_png.png"]'>
+  <a class="card" href="maps/de_nuke.html" data-mode="Bomb Defuse" data-key="de_nuke" data-name="nuke" data-seen="2025-12-28" data-idx="30" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_1_png.png" alt="Nuke screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_nuke.png" alt="Nuke icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -745,11 +867,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/cs_office.html" data-mode="Hostage" data-key="cs_office" data-name="office" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_png.png"]'>
+  <a class="card" href="maps/cs_office.html" data-mode="Hostage" data-key="cs_office" data-name="office" data-seen="2025-12-28" data-idx="31" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_1_png.png" alt="Office screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/cs_office.png" alt="Office icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#3a9bd5" data-badge-mode="Hostage">Hostage</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_office_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -758,11 +881,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_overpass.html" data-mode="Bomb Defuse" data-key="de_overpass" data-name="overpass" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_5_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_png.png"]'>
+  <a class="card" href="maps/de_overpass.html" data-mode="Bomb Defuse" data-key="de_overpass" data-name="overpass" data-seen="2025-12-28" data-idx="32" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_5_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_1_png.png" alt="Overpass screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_overpass.png" alt="Overpass icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_5_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -771,11 +895,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_palacio.html" data-mode="Bomb Defuse" data-key="de_palacio" data-name="palacio">
+  <a class="card" href="maps/de_palacio.html" data-mode="Bomb Defuse" data-key="de_palacio" data-name="palacio" data-seen="" data-idx="33">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_palacio_png.png" alt="Palacio screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_palacio.png" alt="Palacio icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -784,11 +909,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_palais.html" data-mode="Bomb Defuse" data-key="de_palais" data-name="palais">
+  <a class="card" href="maps/de_palais.html" data-mode="Bomb Defuse" data-key="de_palais" data-name="palais" data-seen="" data-idx="34">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_palais_png.png" alt="Palais screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_palais.png" alt="Palais icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -797,11 +923,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/ar_pool_day.html" data-mode="Arms Race" data-key="ar_pool_day" data-name="pool day">
+  <a class="card" href="maps/ar_pool_day.html" data-mode="Arms Race" data-key="ar_pool_day" data-name="pool day" data-seen="2025-12-28" data-idx="35">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_pool_day_png.png" alt="Pool Day screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/ar_pool_day.png" alt="Pool Day icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e8a020" data-badge-mode="Arms Race">Arms Race</span>
+      <div class="card-status"></div>
       
     </div>
     <div class="card-body">
@@ -810,11 +937,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_poseidon.html" data-mode="Bomb Defuse" data-key="de_poseidon" data-name="poseidon" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_1_png.png"]'>
+  <a class="card" href="maps/de_poseidon.html" data-mode="Bomb Defuse" data-key="de_poseidon" data-name="poseidon" data-seen="2026-01-28" data-idx="36" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_1_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_png.png" alt="Poseidon screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_poseidon.png" alt="Poseidon icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_poseidon_1_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -823,11 +951,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/lobby_mapveto.html" data-mode="Menu" data-key="lobby_mapveto" data-name="premier">
+  <a class="card" href="maps/lobby_mapveto.html" data-mode="Menu" data-key="lobby_mapveto" data-name="premier" data-seen="2026-01-28" data-idx="37">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/lobby_mapveto_png.png" alt="Premier screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/lobby_mapveto.png" alt="Premier icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#7a7a8c" data-badge-mode="Menu">Menu</span>
+      <div class="card-status"></div>
       
     </div>
     <div class="card-body">
@@ -836,11 +965,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_rooftop.html" data-mode="Bomb Defuse" data-key="de_rooftop" data-name="rooftop">
+  <a class="card" href="maps/de_rooftop.html" data-mode="Bomb Defuse" data-key="de_rooftop" data-name="rooftop" data-seen="" data-idx="38">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_rooftop_png.png" alt="Rooftop screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_rooftop.png" alt="Rooftop icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -849,11 +979,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_sanctum.html" data-mode="Bomb Defuse" data-key="de_sanctum" data-name="sanctum">
+  <a class="card" href="maps/de_sanctum.html" data-mode="Bomb Defuse" data-key="de_sanctum" data-name="sanctum" data-seen="2026-01-28" data-idx="39">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_sanctum_png.png" alt="Sanctum screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_sanctum.png" alt="Sanctum icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -862,11 +993,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/cs_shelter.html" data-mode="Hostage" data-key="cs_shelter" data-name="shelter" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_8_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_7_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_6_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_5_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_1_png.png"]'>
+  <a class="card" href="maps/cs_shelter.html" data-mode="Hostage" data-key="cs_shelter" data-name="shelter" data-seen="2026-07-09" data-idx="40" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_8_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_7_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_6_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_5_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_1_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_png.png" alt="Shelter screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/cs_shelter.png" alt="Shelter icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#3a9bd5" data-badge-mode="Hostage">Hostage</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_8_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_7_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_6_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_5_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/cs_shelter_1_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -875,11 +1007,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/ar_shoots.html" data-mode="Arms Race" data-key="ar_shoots" data-name="shoots (day)" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_png.png"]'>
+  <a class="card" href="maps/ar_shoots.html" data-mode="Arms Race" data-key="ar_shoots" data-name="shoots (day)" data-seen="2025-12-28" data-idx="41" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_1_png.png" alt="Shoots (Day) screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/ar_shoots.png" alt="Shoots (Day) icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e8a020" data-badge-mode="Arms Race">Arms Race</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -888,11 +1021,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/ar_shoots_night.html" data-mode="Arms Race" data-key="ar_shoots_night" data-name="shoots (night)" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_png.png"]'>
+  <a class="card" href="maps/ar_shoots_night.html" data-mode="Arms Race" data-key="ar_shoots_night" data-name="shoots (night)" data-seen="2025-12-28" data-idx="42" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_1_png.png" alt="Shoots (Night) screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/ar_shoots_night.png" alt="Shoots (Night) icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e8a020" data-badge-mode="Arms Race">Arms Race</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/ar_shoots_night_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -901,11 +1035,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_stronghold.html" data-mode="Bomb Defuse" data-key="de_stronghold" data-name="stronghold">
+  <a class="card" href="maps/de_stronghold.html" data-mode="Bomb Defuse" data-key="de_stronghold" data-name="stronghold" data-seen="2026-01-28" data-idx="43">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_stronghold_png.png" alt="Stronghold screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_stronghold.png" alt="Stronghold icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -914,11 +1049,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_sugarcane.html" data-mode="Bomb Defuse" data-key="de_sugarcane" data-name="sugarcane">
+  <a class="card" href="maps/de_sugarcane.html" data-mode="Bomb Defuse" data-key="de_sugarcane" data-name="sugarcane" data-seen="" data-idx="44">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_sugarcane_png.png" alt="Sugarcane screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_sugarcane.png" alt="Sugarcane icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -927,11 +1063,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_thera.html" data-mode="Bomb Defuse" data-key="de_thera" data-name="thera">
+  <a class="card" href="maps/de_thera.html" data-mode="Bomb Defuse" data-key="de_thera" data-name="thera" data-seen="" data-idx="45">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_thera_png.png" alt="Thera screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_thera.png" alt="Thera icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -940,11 +1077,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_train.html" data-mode="Bomb Defuse" data-key="de_train" data-name="train" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_png.png"]'>
+  <a class="card" href="maps/de_train.html" data-mode="Bomb Defuse" data-key="de_train" data-name="train" data-seen="2025-12-28" data-idx="46" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_1_png.png" alt="Train screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_train.png" alt="Train icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -953,11 +1091,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_transit.html" data-mode="Bomb Defuse" data-key="de_transit" data-name="transit">
+  <a class="card" href="maps/de_transit.html" data-mode="Bomb Defuse" data-key="de_transit" data-name="transit" data-seen="" data-idx="47">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_transit_png.png" alt="Transit screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_transit.png" alt="Transit icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -966,11 +1105,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_vertigo.html" data-mode="Bomb Defuse" data-key="de_vertigo" data-name="vertigo" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_png.png"]'>
+  <a class="card" href="maps/de_vertigo.html" data-mode="Bomb Defuse" data-key="de_vertigo" data-name="vertigo" data-seen="2025-12-28" data-idx="48" data-thumbs='["https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_1_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_2_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_3_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_4_png.png","https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_png.png"]'>
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_1_png.png" alt="Vertigo screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_vertigo.png" alt="Vertigo icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"></div>
       <div class="thumb-dots"><span class="dot active" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_1_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_2_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_3_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_4_png.png"></span><span class="dot" data-src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_png.png"></span></div>
     </div>
     <div class="card-body">
@@ -979,11 +1119,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_warden.html" data-mode="Bomb Defuse" data-key="de_warden" data-name="warden">
+  <a class="card" href="maps/de_warden.html" data-mode="Bomb Defuse" data-key="de_warden" data-name="warden" data-seen="2026-01-28" data-idx="49">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_warden_png.png" alt="Warden screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_warden.png" alt="Warden icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -992,11 +1133,12 @@
     </div>
   </a>
 
-  <a class="card" href="maps/de_whistle.html" data-mode="Bomb Defuse" data-key="de_whistle" data-name="whistle">
+  <a class="card" href="maps/de_whistle.html" data-mode="Bomb Defuse" data-key="de_whistle" data-name="whistle" data-seen="" data-idx="50">
     <div class="card-image-wrap">
       <img class="card-thumb" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_whistle_png.png" alt="Whistle screenshot" loading="lazy">
       <img class="card-icon" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_whistle.png" alt="Whistle icon" loading="lazy">
       <span class="card-mode-badge" style="--badge-color:#e05252" data-badge-mode="Bomb Defuse">Bomb Defuse</span>
+      <div class="card-status"><span class="badge badge-archived" data-i18n="badgeArchived" title="Not present in the current game files">Archived</span></div>
       
     </div>
     <div class="card-body">
@@ -1015,13 +1157,13 @@
 
 <script>
 (function() {
-  const LANG_DATA   = {"en":{"nativeName":"English","script":"latin","dir":"ltr","siteTitle":"CS2 Map Icons","heroTitle2":"Map Icons","heroDesc":"All {{n}} maps auto-extracted from the game VPK on every update. Icons, radars and screenshots available as raw PNGs.","searchPlaceholder":"Search maps…","filterAll":"All","filterDefuse":"Defuse","filterHostage":"Hostage","filterArms":"Arms Race","filterMenu":"Menu","filterRush":"Rush","showingOf":"Showing {{vis}} of {{tot}} maps","noMaps":"No maps found","builtOn":"Built","maps":"maps","footer":"Auto-generated from <a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · Data sourced from Counter-Strike 2 game files · Not affiliated with Valve Corporation","modeLabel":"Mode","keyLabel":"Key","screenshotsLabel":"Screenshots","radarsLabel":"Radars","vpkHashLabel":"VPK Hash","iconLabel":"Icon","radarLabel":"Radar","assetsSection":"Assets","mapIcon":"Map Icon","screenshot":"Screenshot","allMaps":"ALL MAPS","notAffiliated":"not affiliated with valve","noScreenshots":"no screenshots available","changelog":"Update log","changelogTitle":"Update log","changelogDesc":"Every game manifest that changed map assets, generated from git history.","changelogEmpty":"No updates recorded yet.","latestBuild":"latest build","release":"release","newMaps":"New maps","removedMaps":"Removed from game files","clIcons":"Icons","clRadars":"Radars","clScreenshots":"Screenshots","clRadarInfo":"Radar info","noAssetChanges":"No map asset changes detected in this manifest."},"he":{"nativeName":"עברית","script":"rtl","dir":"rtl","siteTitle":"CS2 אייקוני מפות","heroTitle2":"אייקוני מפות","heroDesc":"כל {{n}} המפות נשלפות אוטומטית מה-VPK של המשחק בכל עדכון. אייקונים, מכ\"מים וצילומי מסך זמינים כ-PNG.","searchPlaceholder":"חיפוש מפות…","filterAll":"הכל","filterDefuse":"פצצה","filterHostage":"בני ערובה","filterArms":"מרוץ חימוש","filterMenu":"תפריט","filterRush":"רא'ש","showingOf":"מציג {{vis}} מתוך {{tot}} מפות","noMaps":"לא נמצאו מפות","builtOn":"נוצר ב-","maps":"מפות","footer":"נוצר אוטומטית מ-<a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · נתונים מקובצי Counter-Strike 2 · אינו קשור ל-Valve Corporation","modeLabel":"מצב","keyLabel":"מפתח","screenshotsLabel":"צילומי מסך","radarsLabel":"מכ\"מים","vpkHashLabel":"VPK האש","iconLabel":"אייקון","radarLabel":"מכ\"ם","assetsSection":"קבצים","mapIcon":"אייקון מפה","screenshot":"צילום מסך","allMaps":"כל המפות","notAffiliated":"אינו קשור ל-valve","noScreenshots":"אין צילומי מסך זמינים"},"ru":{"nativeName":"Русский","script":"cyr","dir":"ltr","siteTitle":"CS2 Иконки карт","heroTitle2":"Иконки карт","heroDesc":"Все {{n}} карт автоматически извлекаются из VPK при каждом обновлении. Иконки, радары и скриншоты доступны в формате PNG.","searchPlaceholder":"Поиск карт…","filterAll":"Все","filterDefuse":"Разминирование","filterHostage":"Заложники","filterArms":"Гонка вооружений","filterMenu":"Меню","filterRush":"Раш","showingOf":"Показано {{vis}} из {{tot}} карт","noMaps":"Карты не найдены","builtOn":"Сборка","maps":"карт","footer":"Автогенерация из <a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · Данные из файлов Counter-Strike 2 · Не связано с Valve Corporation","modeLabel":"Режим","keyLabel":"Ключ","screenshotsLabel":"Скриншоты","radarsLabel":"Радары","vpkHashLabel":"VPK хэш","iconLabel":"Иконка","radarLabel":"Радар","assetsSection":"Материалы","mapIcon":"Иконка карты","screenshot":"Скриншот","allMaps":"ВСЕ КАРТЫ","notAffiliated":"не связано с valve","noScreenshots":"скриншоты недоступны"}};
+  const LANG_DATA   = {"en":{"nativeName":"English","script":"latin","dir":"ltr","siteTitle":"CS2 Map Icons","heroTitle2":"Map Icons","heroDesc":"All {{n}} maps auto-extracted from the game VPK on every update. Icons, radars and screenshots available as raw PNGs.","searchPlaceholder":"Search maps…","filterAll":"All","filterDefuse":"Defuse","filterHostage":"Hostage","filterArms":"Arms Race","filterMenu":"Menu","filterRush":"Rush","showingOf":"Showing {{vis}} of {{tot}} maps","noMaps":"No maps found","builtOn":"Built","maps":"maps","footer":"Auto-generated from <a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · Data sourced from Counter-Strike 2 game files · Not affiliated with Valve Corporation","modeLabel":"Mode","keyLabel":"Key","screenshotsLabel":"Screenshots","radarsLabel":"Radars","vpkHashLabel":"VPK Hash","iconLabel":"Icon","radarLabel":"Radar","assetsSection":"Assets","mapIcon":"Map Icon","screenshot":"Screenshot","allMaps":"ALL MAPS","notAffiliated":"not affiliated with valve","noScreenshots":"no screenshots available","changelog":"Update log","changelogTitle":"Update log","changelogDesc":"Every game manifest that changed map assets, generated from git history.","changelogEmpty":"No updates recorded yet.","latestBuild":"latest build","release":"release","newMaps":"New maps","removedMaps":"Removed from game files","clIcons":"Icons","clRadars":"Radars","clScreenshots":"Screenshots","clRadarInfo":"Radar info","noAssetChanges":"No map asset changes detected in this manifest.","relatedMaps":"Related maps","radarInfo":"Radar info"},"he":{"nativeName":"עברית","script":"rtl","dir":"rtl","siteTitle":"CS2 אייקוני מפות","heroTitle2":"אייקוני מפות","heroDesc":"כל {{n}} המפות נשלפות אוטומטית מה-VPK של המשחק בכל עדכון. אייקונים, מכ\"מים וצילומי מסך זמינים כ-PNG.","searchPlaceholder":"חיפוש מפות…","filterAll":"הכל","filterDefuse":"פצצה","filterHostage":"בני ערובה","filterArms":"מרוץ חימוש","filterMenu":"תפריט","filterRush":"רא'ש","showingOf":"מציג {{vis}} מתוך {{tot}} מפות","noMaps":"לא נמצאו מפות","builtOn":"נוצר ב-","maps":"מפות","footer":"נוצר אוטומטית מ-<a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · נתונים מקובצי Counter-Strike 2 · אינו קשור ל-Valve Corporation","modeLabel":"מצב","keyLabel":"מפתח","screenshotsLabel":"צילומי מסך","radarsLabel":"מכ\"מים","vpkHashLabel":"VPK האש","iconLabel":"אייקון","radarLabel":"מכ\"ם","assetsSection":"קבצים","mapIcon":"אייקון מפה","screenshot":"צילום מסך","allMaps":"כל המפות","notAffiliated":"אינו קשור ל-valve","noScreenshots":"אין צילומי מסך זמינים"},"ru":{"nativeName":"Русский","script":"cyr","dir":"ltr","siteTitle":"CS2 Иконки карт","heroTitle2":"Иконки карт","heroDesc":"Все {{n}} карт автоматически извлекаются из VPK при каждом обновлении. Иконки, радары и скриншоты доступны в формате PNG.","searchPlaceholder":"Поиск карт…","filterAll":"Все","filterDefuse":"Разминирование","filterHostage":"Заложники","filterArms":"Гонка вооружений","filterMenu":"Меню","filterRush":"Раш","showingOf":"Показано {{vis}} из {{tot}} карт","noMaps":"Карты не найдены","builtOn":"Сборка","maps":"карт","footer":"Автогенерация из <a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · Данные из файлов Counter-Strike 2 · Не связано с Valve Corporation","modeLabel":"Режим","keyLabel":"Ключ","screenshotsLabel":"Скриншоты","radarsLabel":"Радары","vpkHashLabel":"VPK хэш","iconLabel":"Иконка","radarLabel":"Радар","assetsSection":"Материалы","mapIcon":"Иконка карты","screenshot":"Скриншот","allMaps":"ВСЕ КАРТЫ","notAffiliated":"не связано с valve","noScreenshots":"скриншоты недоступны"}};
   const LANG_KEYS   = ["en","he","ru"];
   const DEFAULT     = 'en';
   const STORAGE_KEY = 'cs2mi_lang';
   const IS_MAP_PAGE = false;
 
-  
+  // {{var}} interpolation
   function interp(str, vars) {
     return str.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] !== undefined ? vars[k] : '');
   }
@@ -1033,6 +1175,11 @@
     return vars ? interp(val, vars) : val;
   }
 
+  function hasKey(lang, key) {
+    return (LANG_DATA[lang] && LANG_DATA[lang][key] !== undefined) ||
+           (LANG_DATA[DEFAULT] && LANG_DATA[DEFAULT][key] !== undefined);
+  }
+
   function detectLang() {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored && LANG_KEYS.includes(stored)) return stored;
@@ -1040,25 +1187,26 @@
     return LANG_KEYS.includes(browser) ? browser : DEFAULT;
   }
 
-  
+  // script -> html class
   const SCRIPT_CLASS = { cyr: 'lang-cyr', cjk: 'lang-cjk', rtl: 'lang-rtl' };
 
   function applyLang(lang) {
     const data = LANG_DATA[lang] || LANG_DATA[DEFAULT];
 
-    
+    // text content
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key  = el.dataset.i18n;
       const vars = el.dataset.i18nVars ? JSON.parse(el.dataset.i18nVars) : undefined;
+      if (!hasKey(lang, key)) return;   // no translation anywhere: keep the inline English
       el.textContent = t(lang, key, vars);
     });
 
-    
+    // placeholders
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
       el.placeholder = t(lang, el.dataset.i18nPlaceholder);
     });
 
-    
+    // html content
     document.querySelectorAll('[data-i18n-html]').forEach(el => {
       const key  = el.dataset.i18nHtml;
       const vars = el.dataset.i18nVars ? JSON.parse(el.dataset.i18nVars) : undefined;
@@ -1066,7 +1214,7 @@
       el.innerHTML = vars ? interp(val, vars) : val;
     });
 
-    
+    // filter pills (index only)
     if (!IS_MAP_PAGE) {
       const pillMap = {
         'all':         'filterAll',
@@ -1082,7 +1230,7 @@
       });
     }
 
-    
+    // mode badges
     const badgeMap = {
       'Bomb Defuse': t(lang, 'filterDefuse'),
       'Hostage':     t(lang, 'filterHostage'),
@@ -1095,13 +1243,13 @@
       if (translated) badge.textContent = translated;
     });
 
-    
+    // switcher state
     document.querySelectorAll('.lang-option').forEach(opt =>
       opt.classList.toggle('active', opt.dataset.lang === lang));
     const btnLabel = document.getElementById('lang-btn-label');
     if (btnLabel) btnLabel.textContent = lang.toUpperCase();
 
-    
+    // document lang / script / direction
     document.documentElement.lang = lang;
     document.documentElement.classList.remove('lang-cyr', 'lang-cjk', 'lang-rtl');
     const script = data.script || 'latin';
@@ -1152,7 +1300,7 @@
 </script>
 
 <script>
-  
+  // thumbnail dots
   document.querySelectorAll('.card-image-wrap').forEach(wrap => {
     const thumb = wrap.querySelector('.card-thumb');
     const dots  = wrap.querySelectorAll('.dot');
@@ -1167,6 +1315,7 @@
     });
   });
 
+  // hover slideshow
   document.querySelectorAll('.card[data-thumbs]').forEach(card => {
     const wrap   = card.querySelector('.card-image-wrap');
     const thumb  = card.querySelector('.card-thumb');
@@ -1186,7 +1335,7 @@
     });
   });
 
-  
+  // search + filter
   const TOTAL       = 51;
   const cards       = Array.from(document.querySelectorAll('.card'));
   const grid        = document.getElementById('grid');
@@ -1194,10 +1343,20 @@
   const resultsInfo = document.getElementById('results-info');
   const searchEl    = document.getElementById('search');
   let activeMode    = 'all';
+  const sortEl      = document.getElementById('sort');
+  const recentEl    = document.getElementById('recent');
+
+  function applySort() {
+    const byIdx = (a, b) => (+a.dataset.idx) - (+b.dataset.idx);
+    const arr = cards.slice().sort(sortEl.value === 'new'
+      ? (a, b) => (b.dataset.seen || '').localeCompare(a.dataset.seen || '') || byIdx(a, b)
+      : byIdx);
+    arr.forEach(c => grid.appendChild(c));
+  }
 
   function getShowingText(vis) {
     const lang     = localStorage.getItem('cs2mi_lang') || 'en';
-    const LANG_DATA = {"en":{"nativeName":"English","script":"latin","dir":"ltr","siteTitle":"CS2 Map Icons","heroTitle2":"Map Icons","heroDesc":"All {{n}} maps auto-extracted from the game VPK on every update. Icons, radars and screenshots available as raw PNGs.","searchPlaceholder":"Search maps…","filterAll":"All","filterDefuse":"Defuse","filterHostage":"Hostage","filterArms":"Arms Race","filterMenu":"Menu","filterRush":"Rush","showingOf":"Showing {{vis}} of {{tot}} maps","noMaps":"No maps found","builtOn":"Built","maps":"maps","footer":"Auto-generated from <a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · Data sourced from Counter-Strike 2 game files · Not affiliated with Valve Corporation","modeLabel":"Mode","keyLabel":"Key","screenshotsLabel":"Screenshots","radarsLabel":"Radars","vpkHashLabel":"VPK Hash","iconLabel":"Icon","radarLabel":"Radar","assetsSection":"Assets","mapIcon":"Map Icon","screenshot":"Screenshot","allMaps":"ALL MAPS","notAffiliated":"not affiliated with valve","noScreenshots":"no screenshots available","changelog":"Update log","changelogTitle":"Update log","changelogDesc":"Every game manifest that changed map assets, generated from git history.","changelogEmpty":"No updates recorded yet.","latestBuild":"latest build","release":"release","newMaps":"New maps","removedMaps":"Removed from game files","clIcons":"Icons","clRadars":"Radars","clScreenshots":"Screenshots","clRadarInfo":"Radar info","noAssetChanges":"No map asset changes detected in this manifest."},"he":{"nativeName":"עברית","script":"rtl","dir":"rtl","siteTitle":"CS2 אייקוני מפות","heroTitle2":"אייקוני מפות","heroDesc":"כל {{n}} המפות נשלפות אוטומטית מה-VPK של המשחק בכל עדכון. אייקונים, מכ\"מים וצילומי מסך זמינים כ-PNG.","searchPlaceholder":"חיפוש מפות…","filterAll":"הכל","filterDefuse":"פצצה","filterHostage":"בני ערובה","filterArms":"מרוץ חימוש","filterMenu":"תפריט","filterRush":"רא'ש","showingOf":"מציג {{vis}} מתוך {{tot}} מפות","noMaps":"לא נמצאו מפות","builtOn":"נוצר ב-","maps":"מפות","footer":"נוצר אוטומטית מ-<a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · נתונים מקובצי Counter-Strike 2 · אינו קשור ל-Valve Corporation","modeLabel":"מצב","keyLabel":"מפתח","screenshotsLabel":"צילומי מסך","radarsLabel":"מכ\"מים","vpkHashLabel":"VPK האש","iconLabel":"אייקון","radarLabel":"מכ\"ם","assetsSection":"קבצים","mapIcon":"אייקון מפה","screenshot":"צילום מסך","allMaps":"כל המפות","notAffiliated":"אינו קשור ל-valve","noScreenshots":"אין צילומי מסך זמינים"},"ru":{"nativeName":"Русский","script":"cyr","dir":"ltr","siteTitle":"CS2 Иконки карт","heroTitle2":"Иконки карт","heroDesc":"Все {{n}} карт автоматически извлекаются из VPK при каждом обновлении. Иконки, радары и скриншоты доступны в формате PNG.","searchPlaceholder":"Поиск карт…","filterAll":"Все","filterDefuse":"Разминирование","filterHostage":"Заложники","filterArms":"Гонка вооружений","filterMenu":"Меню","filterRush":"Раш","showingOf":"Показано {{vis}} из {{tot}} карт","noMaps":"Карты не найдены","builtOn":"Сборка","maps":"карт","footer":"Автогенерация из <a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · Данные из файлов Counter-Strike 2 · Не связано с Valve Corporation","modeLabel":"Режим","keyLabel":"Ключ","screenshotsLabel":"Скриншоты","radarsLabel":"Радары","vpkHashLabel":"VPK хэш","iconLabel":"Иконка","radarLabel":"Радар","assetsSection":"Материалы","mapIcon":"Иконка карты","screenshot":"Скриншот","allMaps":"ВСЕ КАРТЫ","notAffiliated":"не связано с valve","noScreenshots":"скриншоты недоступны"}};
+    const LANG_DATA = {"en":{"nativeName":"English","script":"latin","dir":"ltr","siteTitle":"CS2 Map Icons","heroTitle2":"Map Icons","heroDesc":"All {{n}} maps auto-extracted from the game VPK on every update. Icons, radars and screenshots available as raw PNGs.","searchPlaceholder":"Search maps…","filterAll":"All","filterDefuse":"Defuse","filterHostage":"Hostage","filterArms":"Arms Race","filterMenu":"Menu","filterRush":"Rush","showingOf":"Showing {{vis}} of {{tot}} maps","noMaps":"No maps found","builtOn":"Built","maps":"maps","footer":"Auto-generated from <a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · Data sourced from Counter-Strike 2 game files · Not affiliated with Valve Corporation","modeLabel":"Mode","keyLabel":"Key","screenshotsLabel":"Screenshots","radarsLabel":"Radars","vpkHashLabel":"VPK Hash","iconLabel":"Icon","radarLabel":"Radar","assetsSection":"Assets","mapIcon":"Map Icon","screenshot":"Screenshot","allMaps":"ALL MAPS","notAffiliated":"not affiliated with valve","noScreenshots":"no screenshots available","changelog":"Update log","changelogTitle":"Update log","changelogDesc":"Every game manifest that changed map assets, generated from git history.","changelogEmpty":"No updates recorded yet.","latestBuild":"latest build","release":"release","newMaps":"New maps","removedMaps":"Removed from game files","clIcons":"Icons","clRadars":"Radars","clScreenshots":"Screenshots","clRadarInfo":"Radar info","noAssetChanges":"No map asset changes detected in this manifest.","relatedMaps":"Related maps","radarInfo":"Radar info"},"he":{"nativeName":"עברית","script":"rtl","dir":"rtl","siteTitle":"CS2 אייקוני מפות","heroTitle2":"אייקוני מפות","heroDesc":"כל {{n}} המפות נשלפות אוטומטית מה-VPK של המשחק בכל עדכון. אייקונים, מכ\"מים וצילומי מסך זמינים כ-PNG.","searchPlaceholder":"חיפוש מפות…","filterAll":"הכל","filterDefuse":"פצצה","filterHostage":"בני ערובה","filterArms":"מרוץ חימוש","filterMenu":"תפריט","filterRush":"רא'ש","showingOf":"מציג {{vis}} מתוך {{tot}} מפות","noMaps":"לא נמצאו מפות","builtOn":"נוצר ב-","maps":"מפות","footer":"נוצר אוטומטית מ-<a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · נתונים מקובצי Counter-Strike 2 · אינו קשור ל-Valve Corporation","modeLabel":"מצב","keyLabel":"מפתח","screenshotsLabel":"צילומי מסך","radarsLabel":"מכ\"מים","vpkHashLabel":"VPK האש","iconLabel":"אייקון","radarLabel":"מכ\"ם","assetsSection":"קבצים","mapIcon":"אייקון מפה","screenshot":"צילום מסך","allMaps":"כל המפות","notAffiliated":"אינו קשור ל-valve","noScreenshots":"אין צילומי מסך זמינים"},"ru":{"nativeName":"Русский","script":"cyr","dir":"ltr","siteTitle":"CS2 Иконки карт","heroTitle2":"Иконки карт","heroDesc":"Все {{n}} карт автоматически извлекаются из VPK при каждом обновлении. Иконки, радары и скриншоты доступны в формате PNG.","searchPlaceholder":"Поиск карт…","filterAll":"Все","filterDefuse":"Разминирование","filterHostage":"Заложники","filterArms":"Гонка вооружений","filterMenu":"Меню","filterRush":"Раш","showingOf":"Показано {{vis}} из {{tot}} карт","noMaps":"Карты не найдены","builtOn":"Сборка","maps":"карт","footer":"Автогенерация из <a href=\"https://github.com/MurkyYT/cs2-map-icons\">MurkyYT/cs2-map-icons</a> · Данные из файлов Counter-Strike 2 · Не связано с Valve Corporation","modeLabel":"Режим","keyLabel":"Ключ","screenshotsLabel":"Скриншоты","radarsLabel":"Радары","vpkHashLabel":"VPK хэш","iconLabel":"Иконка","radarLabel":"Радар","assetsSection":"Материалы","mapIcon":"Иконка карты","screenshot":"Скриншот","allMaps":"ВСЕ КАРТЫ","notAffiliated":"не связано с valve","noScreenshots":"скриншоты недоступны"}};
     const tpl = (LANG_DATA[lang] && LANG_DATA[lang].showingOf) || LANG_DATA['en'].showingOf || '';
     return tpl.replace(/\{\{vis\}\}/g, vis).replace(/\{\{tot\}\}/g, TOTAL);
   }
@@ -1214,9 +1373,18 @@
     noResults.style.display = visible === 0 ? 'block' : 'none';
     grid.style.display      = visible === 0 ? 'none'  : '';
     resultsInfo.textContent = (q || activeMode !== 'all') ? getShowingText(visible) : '';
+
+    // keep the URL in sync so filtered views are shareable
+    const sp = new URLSearchParams();
+    if (q) sp.set('q', q);
+    if (activeMode !== 'all') sp.set('mode', activeMode);
+    if (sortEl.value !== 'az') sp.set('sort', sortEl.value);
+    if (recentEl) recentEl.style.display = (q || activeMode !== 'all') ? 'none' : '';
+    history.replaceState(null, '', sp.toString() ? '?' + sp : location.pathname);
   }
 
   searchEl.addEventListener('input', update);
+  sortEl.addEventListener('change', () => { applySort(); update(); });
   document.querySelectorAll('.pill').forEach(pill => {
     pill.addEventListener('click', () => {
       document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
@@ -1226,7 +1394,22 @@
     });
   });
 
-  
+  // restore filters from ?q= and ?mode=
+  const params = new URLSearchParams(location.search);
+  if (params.get('q')) searchEl.value = params.get('q');
+  const wantMode = params.get('mode');
+  if (wantMode) {
+    const p = Array.from(document.querySelectorAll('.pill')).find(x => x.dataset.mode === wantMode);
+    if (p) {
+      document.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      activeMode = wantMode;
+    }
+  }
+  if (params.get('sort') === 'new') { sortEl.value = 'new'; applySort(); }
+  if (params.get('q') || wantMode || params.get('sort')) update();
+
+  // re-render the "showing x of y" text when the language changes
   const _orig = window.chooseLang;
   window.chooseLang = lang => { _orig(lang); update(); };
 </script>

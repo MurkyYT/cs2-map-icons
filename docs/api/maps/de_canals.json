@@ -1,0 +1,16 @@
+{
+  "key": "de_canals",
+  "name": "Canals",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_canals.html",
+  "first_seen": null,
+  "archived": true,
+  "hash": "621cb342-24c01",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_canals.png",
+  "radars": [],
+  "radar_info": null,
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_canals_png.png"
+  ]
+}

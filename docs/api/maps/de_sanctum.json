@@ -1,0 +1,16 @@
+{
+  "key": "de_sanctum",
+  "name": "Sanctum",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_sanctum.html",
+  "first_seen": "2026-01-28",
+  "archived": true,
+  "hash": "0a890362",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_sanctum.png",
+  "radars": [],
+  "radar_info": null,
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_sanctum_png.png"
+  ]
+}

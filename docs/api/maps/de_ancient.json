@@ -1,0 +1,63 @@
+{
+  "key": "de_ancient",
+  "name": "Ancient",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_ancient.html",
+  "first_seen": "2025-12-28",
+  "archived": false,
+  "hash": "58e07755",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_ancient.png",
+  "radars": [
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_ancient_radar_psd.png"
+    },
+    {
+      "label": "V1",
+      "level": "v1",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_ancient_v1_radar_psd.png"
+    }
+  ],
+  "radar_info": {
+    "path": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/radar_info/de_ancient.txt",
+    "pos_x": -2953,
+    "pos_y": 2164,
+    "scale": 5,
+    "rotate": 0,
+    "zoom": 0
+  },
+  "markers": [
+    {
+      "name": "ctspawn",
+      "label": "CT spawn",
+      "x": 0.51,
+      "y": 0.17
+    },
+    {
+      "name": "tspawn",
+      "label": "T spawn",
+      "x": 0.485,
+      "y": 0.87
+    },
+    {
+      "name": "bomba",
+      "label": "bomba",
+      "x": 0.31,
+      "y": 0.25
+    },
+    {
+      "name": "bombb",
+      "label": "bombb",
+      "x": 0.8,
+      "y": 0.4
+    }
+  ],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_1_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_2_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_3_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_4_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_png.png"
+  ]
+}

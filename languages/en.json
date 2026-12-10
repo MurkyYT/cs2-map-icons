@@ -44,5 +44,7 @@
   "clRadars": "Radars",
   "clScreenshots": "Screenshots",
   "clRadarInfo": "Radar info",
-  "noAssetChanges": "No map asset changes detected in this manifest."
+  "noAssetChanges": "No map asset changes detected in this manifest.",
+  "relatedMaps": "Related maps",
+  "radarInfo": "Radar info"
 }

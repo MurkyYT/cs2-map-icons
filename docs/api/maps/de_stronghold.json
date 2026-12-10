@@ -1,0 +1,16 @@
+{
+  "key": "de_stronghold",
+  "name": "Stronghold",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_stronghold.html",
+  "first_seen": "2026-01-28",
+  "archived": true,
+  "hash": "8e3c5be9",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_stronghold.png",
+  "radars": [],
+  "radar_info": null,
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_stronghold_png.png"
+  ]
+}

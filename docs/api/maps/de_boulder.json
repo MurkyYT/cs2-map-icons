@@ -1,0 +1,47 @@
+{
+  "key": "de_boulder",
+  "name": "Boulder",
+  "mode": "Bomb Defuse",
+  "page": "https://murkyyt.github.io/cs2-map-icons/maps/de_boulder.html",
+  "first_seen": "2026-07-09",
+  "archived": true,
+  "hash": "d32eda29",
+  "icon": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/de_boulder.png",
+  "radars": [
+    {
+      "label": "Main",
+      "level": "default",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_boulder_radar_tga.png"
+    },
+    {
+      "label": "Higher 1",
+      "level": "higher1",
+      "url": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_boulder_higher1_radar_tga.png"
+    }
+  ],
+  "radar_info": {
+    "path": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/radar_info/de_boulder.txt",
+    "pos_x": -3273.4917,
+    "pos_y": 2930.2207,
+    "scale": 2.8491137,
+    "verticalsections": {
+      "default": {
+        "AltitudeMax": 16384,
+        "AltitudeMin": 62.757324
+      },
+      "higher1": {
+        "AltitudeMax": 62.757324,
+        "AltitudeMin": -16384
+      }
+    }
+  },
+  "markers": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_5_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_4_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_3_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_2_png.png",
+    "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_boulder_1_png.png"
+  ]
+}
