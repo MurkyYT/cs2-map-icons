@@ -7,9 +7,9 @@
 [![Map Count](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/available.json&query=$.count&label=Maps&color=orange&style=flat-square)](data/available.json)
 [![Stars](https://img.shields.io/github/stars/MurkyYT/cs2-map-icons?style=flat-square&color=yellow)](https://github.com/MurkyYT/cs2-map-icons/stargazers)
  
-**Always up-to-date Counter-Strike 2 map icons, radar images, in-game screenshots and overview (radar coordinate) data, extracted straight from the official game depot every time Valve ships an update.**
+**An automatically updated Counter-Strike 2 asset catalog: map icons, tactical radar images, in-game screenshots, and radar-coordinate data, refreshed when Valve updates the game depot.**
  
-Use them as plain image URLs or JSON. No game files, VPK extraction or API key needed.
+Use ready-to-embed image URLs or one JSON catalog—no Steam credentials, local game install, or VPK extraction required.
  
 ### [Browse the live gallery](https://murkyyt.github.io/cs2-map-icons/)
  
@@ -45,6 +45,22 @@ console.log(dust2.radar_paths);    // radar image URLs
 console.log(dust2.thumb_paths);    // screenshot URLs
 ```
  
+For Python tools and bots, the same catalog is available without a third-party package:
+
+```python
+import json
+from urllib.request import urlopen
+
+catalog_url = "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/data/available.json"
+with urlopen(catalog_url) as response:
+    maps = json.load(response)["maps"]
+
+dust2 = maps.get("de_dust2")
+if dust2:
+    print(dust2["path"])          # map icon URL
+    print(dust2.get("radar_paths", []))
+```
+
 ## Available Assets
  
 | Type | Path pattern | Notes |
