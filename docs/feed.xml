@@ -4,7 +4,14 @@
   <id>https://murkyyt.github.io/cs2-map-icons/</id>
   <link rel="self" href="https://murkyyt.github.io/cs2-map-icons/feed.xml"/>
   <link href="https://murkyyt.github.io/cs2-map-icons/changelog.html"/>
-  <updated>2026-12-08T01:32:32.000Z</updated>
+  <updated>2026-12-17T05:00:33.000Z</updated>
+  <entry>
+    <id>https://github.com/MurkyYT/cs2-map-icons/commit/0f33feebeb01d084ce03c3353e3eca69dadc0f8c</id>
+    <title>Manifest 2937179926468589707</title>
+    <updated>2026-12-17T05:00:33.000Z</updated>
+    <link href="https://github.com/MurkyYT/cs2-map-icons/releases/tag/manifest-2937179926468589707"/>
+    <summary>15 asset files changed</summary>
+  </entry>
   <entry>
     <id>https://github.com/MurkyYT/cs2-map-icons/commit/a6a54f10fd043885ae0a8237e68d3c2418c468d3</id>
     <title>Manifest 5999080774450858427</title>
@@ -45,7 +52,7 @@
     <title>Manifest 239443625111074552</title>
     <updated>2026-11-18T05:06:41.000Z</updated>
     <link href="https://github.com/MurkyYT/cs2-map-icons/releases/tag/manifest-239443625111074552"/>
-    <summary>5 asset files changed</summary>
+    <summary>Removed from game files: cs_shelter, de_boulder, de_fachwerk · 5 asset files changed</summary>
   </entry>
   <entry>
     <id>https://github.com/MurkyYT/cs2-map-icons/commit/6dcfb3a770afc08a16c4e843c51b873cac7fc4d5</id>
@@ -192,7 +199,7 @@
     <title>Manifest 3469898947734168900</title>
     <updated>2026-09-23T03:46:44.000Z</updated>
     <link href="https://github.com/MurkyYT/cs2-map-icons/releases/tag/manifest-3469898947734168900"/>
-    <summary>69 asset files changed</summary>
+    <summary>New maps: rush_001 · 69 asset files changed</summary>
   </entry>
   <entry>
     <id>https://github.com/MurkyYT/cs2-map-icons/commit/94d2718c84776cd09d14db0a17958f9d7af5c916</id>
@@ -304,7 +311,7 @@
     <title>Manifest 3030058169296419362</title>
     <updated>2026-07-09T06:49:13.000Z</updated>
     <link href="https://github.com/MurkyYT/cs2-map-icons/releases/tag/manifest-3030058169296419362"/>
-    <summary>40 asset files changed</summary>
+    <summary>New maps: cs_shelter, de_boulder, de_debris, de_eldorado, de_fachwerk · Removed from game files: cs_alpine, de_sanctum, de_stronghold, de_warden · 40 asset files changed</summary>
   </entry>
   <entry>
     <id>https://github.com/MurkyYT/cs2-map-icons/commit/2088a37a3748a03e897a82a5abcdaec55bf4781f</id>
@@ -345,13 +352,6 @@
     <id>https://github.com/MurkyYT/cs2-map-icons/commit/2763a6dacbbf301d76d3323fe3705ab95a2c06c7</id>
     <title>Manifest 9084223690997339133</title>
     <updated>2026-06-20T12:49:23.000Z</updated>
-    <link href="https://github.com/MurkyYT/cs2-map-icons/releases/tag/manifest-9084223690997339133"/>
-    <summary>0 asset files changed</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/MurkyYT/cs2-map-icons/commit/89a4f222d9a29e0dde690a54ae1b71c023ea5e35</id>
-    <title>Manifest 9084223690997339133</title>
-    <updated>2026-06-19T14:07:29.000Z</updated>
     <link href="https://github.com/MurkyYT/cs2-map-icons/releases/tag/manifest-9084223690997339133"/>
     <summary>0 asset files changed</summary>
   </entry>
